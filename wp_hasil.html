@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WP Jadi</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:#07080d;overflow:hidden;height:100dvh}
+  #frame{width:100%;height:100%;border:0;background:#fff;display:block}
+  #frame[hidden]{display:none}
+</style>
+</head>
+<body>
+<iframe id="frame" title="Hasil proyek WP" sandbox="allow-scripts allow-modals allow-pointer-lock" hidden></iframe>
+<script>
+(function () {
+  "use strict";
+  var parts = location.pathname.split("/").filter(Boolean);
+  var wpId = parts[1] || "";
+  var frame = document.getElementById("frame");
+  var lastSignature = "";
+  if (!wpId) return;
+
+  function render(data) {
+    var entry = String((data && data.entry) || "");
+    if (!entry) {
+      frame.hidden = true;
+      frame.removeAttribute("src");
+      lastSignature = "";
+      return;
+    }
+    var items = Array.isArray(data.items) ? data.items : [];
+    var signature = items.map(function (row) {
+      return row.path + ":" + row.size + ":" + row.mtime;
+    }).join("|") + "#" + entry;
+    frame.hidden = false;
+    if (signature !== lastSignature) {
+      lastSignature = signature;
+      frame.src = "/wp/" + encodeURIComponent(wpId) + "/hasil/file/" +
+        entry.split("/").map(encodeURIComponent).join("/") + "?v=" + Date.now();
+    }
+  }
+
+  function load() {
+    fetch("/api/wp/files?id=" + encodeURIComponent(wpId), { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        render(data);
+        if (data.running) setTimeout(load, 5000);
+      })
+      .catch(function () {});
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

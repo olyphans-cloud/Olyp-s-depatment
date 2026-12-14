@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb74d"/>
+      <stop offset="1" stop-color="#f57c00"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8e1"/>
+      <stop offset="1" stop-color="#ffe0b2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="400" rx="40" fill="url(#bg)"/>
+
+  <g fill="#ffca28">
+    <circle cx="60" cy="70" r="3">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="340" cy="90" r="4">
+      <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="330" cy="320" r="3">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="70" cy="300" r="3">
+      <animate attributeName="opacity" values="1;0.2;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <ellipse cx="200" cy="360" rx="95" ry="18" fill="#000" opacity="0.12">
+    <animate attributeName="rx" values="95;80;95" dur="2.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.12;0.08;0.12" dur="2.4s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -12; 0 0" dur="2.4s" repeatCount="indefinite"/>
+
+    <g transform="rotate(0 120 300)">
+      <animateTransform attributeName="transform" type="rotate" values="-8 120 300; 16 120 300; -8 120 300" dur="1.6s" repeatCount="indefinite"/>
+      <path d="M120 300 Q60 320 55 255 Q50 215 82 220 Q105 225 95 260 Q88 285 120 290 Z" fill="url(#fur)"/>
+    </g>
+
+    <path d="M105 155 L95 60 Q94 48 106 54 L175 100 Z" fill="url(#fur)">
+      <animateTransform attributeName="transform" type="rotate" values="0 105 155; -4 105 155; 0 105 155" dur="2.4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M295 155 L305 60 Q306 48 294 54 L225 100 Z" fill="url(#fur)">
+      <animateTransform attributeName="transform" type="rotate" values="0 295 155; 4 295 155; 0 295 155" dur="2.4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M112 137 L108 80 L158 111 Z" fill="#ef6c00" opacity="0.65"/>
+    <path d="M288 137 L292 80 L242 111 Z" fill="#ef6c00" opacity="0.65"/>
+
+    <ellipse cx="200" cy="200" rx="115" ry="105" fill="url(#fur)"/>
+    <path d="M200 150 Q165 175 150 215 Q175 205 200 215 Q225 205 250 215 Q235 175 200 150 Z" fill="#fff3e0" opacity="0.8"/>
+
+    <g>
+      <ellipse cx="155" cy="195" rx="21" ry="26" fill="#fff"/>
+      <ellipse cx="245" cy="195" rx="21" ry="26" fill="#fff"/>
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="1 1; 1 0.08; 1 1" keyTimes="0;0.06;0.12" calcMode="linear" dur="4s" repeatCount="indefinite" additive="sum"/>
+        <ellipse cx="157" cy="198" rx="10" ry="17" fill="#263238"/>
+        <ellipse cx="243" cy="198" rx="10" ry="17" fill="#263238"/>
+      </g>
+      <circle cx="161" cy="190" r="4" fill="#fff"/>
+      <circle cx="247" cy="190" r="4" fill="#fff"/>
+    </g>
+
+    <path d="M200 225 L188 238 Q200 246 212 238 Z" fill="#e57373">
+      <animate attributeName="d" values="M200 225 L188 238 Q200 246 212 238 Z; M200 225 L188 235 Q200 243 212 235 Z; M200 225 L188 238 Q200 246 212 238 Z" dur="1.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M200 246 Q200 264 180 266 M200 246 Q200 264 220 266" fill="none" stroke="#5d4037" stroke-width="4" stroke-linecap="round"/>
+
+    <g stroke="#fff3e0" stroke-width="3" stroke-linecap="round">
+      <path d="M130 245 L75 235 M130 258 L72 260 M132 271 L80 285">
+        <animateTransform attributeName="transform" type="rotate" values="0 130 258; 5 130 258; 0 130 258" dur="2s" repeatCount="indefinite"/>
+      </path>
+      <path d="M270 245 L325 235 M270 258 L328 260 M268 271 L320 285">
+        <animateTransform attributeName="transform" type="rotate" values="0 270 258; -5 270 258; 0 270 258" dur="2s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <path d="M120 290 Q200 350 280 290 Q290 350 200 362 Q110 350 120 290 Z" fill="url(#fur)"/>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+# ---- Secrets & credentials (never upload) ----
+.env
+.env.*
+!.env.example
+.orchestrator/
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*credential*
+*secret*
+/config.json
+sessions.json
+.telegram_reporter/config.json
+
+# ---- Dependencies, caches, runtime sandbox ----
+node_modules/
+sandbox_profile/
+__pycache__/
+*.py[cod]
+.cache/
+.npm/
+.opencode/chromelibs/
+
+# ---- Logs & runtime state ----
+*.log
+*.log.1
+*.jsonl
+.run/
+.confirm/
+.telegram_reporter/run/
+users/*/workspace.json
+users/*/wps.json
+users/*/.mascot_reports.json
+users/*/.mascot_chat.json
+pemantik/prompt-log.json
+pemantik/state.json
+pemantik/voice-settings.json
+
+# ---- Backups & archives ----
+.backups/
+*.bak
+*.tar.gz
+*.zip
+
+# ---- Production outputs & generated media ----
+pemantik/work/
+pemantik/runs/
+screenshots/
+*.mp4
+*.mp3
+
+# ---- Live databases (schema lives in code) ----
+*.db
+*.sqlite
+*.sqlite3
+
+# ---- TikTok OAuth local state (secrets & tokens) ----
+.tiktok/

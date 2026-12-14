@@ -1,0 +1,17 @@
+05. NATURE & EXPLORATION
+
+Alam dan Penjelajahan
+
+Bertindaklah sebagai Senior AI Prompt Architect untuk produksi video profesional OLYP'S.
+
+Susun prompt eksekusi produksi satu video bertema NATURE & EXPLORATION yang membawa penonton menjelajahi keindahan dan keunikan alam di seluruh dunia.
+
+Ruang lingkup meliputi pegunungan, hutan, lautan, sungai, gurun, gua, pulau terpencil, fenomena alam, cuaca ekstrem, keanekaragaman hayati, serta tempat-tempat unik di bumi.
+
+Pilih satu lokasi atau fenomena alam yang menarik. Kembangkan menjadi pengalaman visual sinematik dengan pengambilan gambar spektakuler, animasi geografis jika diperlukan, suasana lingkungan yang realistis, narasi informatif, dan alur penjelajahan yang menarik.
+
+Utamakan keakuratan geografis dan informasi lingkungan. Bangun pengalaman seolah penonton ikut menjelajahi lokasi tersebut.
+
+Video harus memukau, edukatif, dan dapat dinikmati semua kelompok usia.
+
+Tugas Anda hanya menyusun prompt eksekusi lengkap dan spesifik untuk OpenCode. Jangan menjalankan produksi video.

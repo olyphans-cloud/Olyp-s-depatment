@@ -1,0 +1,41 @@
+<!-- Oko: maskot kanonik pemantik. Salin UTUH termasuk <style> di dalamnya. -->
+<g class="oko">
+<style>
+.tubuh{animation:napas 3s ease-in-out infinite}
+.pupil{animation:lirik 8s ease-in-out infinite}
+.kelopak{transform-box:fill-box;transform-origin:top;animation:kedip 4s infinite}
+.senyum{animation:senyum 4s steps(1) infinite}
+.bicara{animation:bicara 4s steps(1) infinite}
+.mulut{transform-box:fill-box;transform-origin:center;animation:ngomong .28s ease-in-out infinite alternate}
+@keyframes napas{50%{transform:translateY(-5px)}}
+@keyframes lirik{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}60%{transform:translateX(8px)}}
+@keyframes kedip{0%,94%,100%{transform:scaleY(0)}96%,98%{transform:scaleY(1)}}
+@keyframes senyum{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
+@keyframes bicara{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+@keyframes ngomong{from{transform:scale(.8,.25)}to{transform:scale(1.05,1)}}
+</style>
+<ellipse cx="200" cy="398" rx="90" ry="10" fill="#2B1A0E" opacity=".12"/>
+<!-- kaki -->
+<path d="M170 310 L165 368" stroke="#2B1A0E" stroke-width="14" stroke-linecap="round" fill="none"/>
+<ellipse cx="156" cy="374" rx="24" ry="11" fill="#2B1A0E"/>
+<path d="M230 310 L235 368" stroke="#2B1A0E" stroke-width="14" stroke-linecap="round" fill="none"/>
+<ellipse cx="244" cy="374" rx="24" ry="11" fill="#2B1A0E"/>
+<g class="tubuh">
+  <!-- tangan -->
+  <path d="M112 215 Q70 225 56 268" stroke="#2B1A0E" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <circle cx="54" cy="272" r="15" fill="#F58220" stroke="#2B1A0E" stroke-width="6"/>
+  <path d="M288 215 Q330 225 344 268" stroke="#2B1A0E" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <circle cx="346" cy="272" r="15" fill="#F58220" stroke="#2B1A0E" stroke-width="6"/>
+  <!-- badan -->
+  <rect x="100" y="95" width="200" height="225" rx="52" fill="#F58220" stroke="#2B1A0E" stroke-width="8"/>
+  <rect x="116" y="108" width="60" height="14" rx="7" fill="#FFB866" opacity=".8"/>
+  <!-- mata -->
+  <ellipse cx="200" cy="205" rx="66" ry="70" fill="#FFFDF8" stroke="#2B1A0E" stroke-width="7"/>
+  <g class="pupil"><circle cx="200" cy="210" r="32" fill="#2B1A0E"/><circle cx="192" cy="198" r="10" fill="#FFFDF8"/></g>
+  <!-- mulut -->
+  <path class="senyum" d="M168 295 Q200 318 232 295" stroke="#2B1A0E" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <g class="bicara"><g class="mulut"><ellipse cx="200" cy="299" rx="20" ry="12" fill="#2B1A0E"/><ellipse cx="200" cy="305" rx="11" ry="5" fill="#FF6B4A"/></g></g>
+  <!-- kelopak (kedip) -->
+  <path class="kelopak" d="M136 145 Q200 135 264 145 L264 275 Q200 285 136 275 Z" fill="#F58220"/>
+</g>
+</g>

@@ -1,0 +1,17 @@
+{
+  "provider": "groq",
+  "provider_type": "openai-compatible",
+  "base_url": "https://api.groq.com/openai/v1",
+  "model": "qwen/qwen3.8-27b",
+  "candidate_role": "orchestrator_primary",
+  "failover_keys_env": [
+    "GROQ_API_KEY",
+    "GROQ_API_KEY_2",
+    "GROQ_API_KEY_3"
+  ],
+  "max_output_tokens": 1600,
+  "daily_request_limit": 80,
+  "source": "OLYPHANTS_VIDEO_STUDIO backup (ubuntu2 proot) - migrated",
+  "migrated_at": "20261126_212339",
+  "notes": "Keys stored in .orchestrator/ai_provider.env (chmod 600). Do not log secrets."
+}

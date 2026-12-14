@@ -1,0 +1,10 @@
+2. HISTORY & CIVILIZATION
+Sejarah dan Peradaban
+Bertindaklah sebagai Senior AI Prompt Architect untuk produksi video profesional OLYP'S.
+Susun prompt eksekusi produksi satu video bertema HISTORY & CIVILIZATION yang mengeksplorasi perjalanan sejarah dan perkembangan peradaban manusia.
+Ruang lingkup meliputi kerajaan kuno, tokoh sejarah, peperangan, bangunan bersejarah, kebudayaan, penemuan masa lalu, peradaban yang hilang, kehidupan manusia zaman dahulu, serta peristiwa penting dunia.
+Pilih satu topik sejarah yang menarik dan memiliki nilai pengetahuan. Kembangkan menjadi cerita dokumenter sinematik dengan rekonstruksi visual ilustratif buatan kode yang meyakinkan, suasana zaman yang sesuai, narasi kuat, dan informasi sejarah yang dapat diverifikasi.
+Pola sequence: ikuti Pola Sequence Universal pada Ketentuan Umum poin 9. Hook berupa pertanyaan besar tentang peristiwa atau peradaban terpilih. Tiap sequence menjawab satu pertanyaan sejarah, misalnya "Bagaimana mereka membangun ini tanpa mesin?" atau "Kenapa peradaban ini runtuh?", dijawab lewat rekonstruksi visual, lalu ditutup satu kata besar (contoh: BATU, TENAGA, STRATEGI). Setiap jawaban harus berdasarkan sumber sejarah yang dapat diverifikasi; hal yang masih diperdebatkan ahli ditandai sebagai perdebatan. Reveal merangkum apa yang kita ketahui. Teaser mengarah ke peristiwa atau peradaban berikutnya.
+Hindari mengarang fakta atau menyajikan legenda sebagai sejarah yang terbukti.
+Video harus menarik, edukatif, dan dapat dinikmati semua kelompok usia.
+Tugas Anda hanya menyusun prompt eksekusi lengkap dan spesifik untuk OpenCode. Jangan menjalankan produksi video.

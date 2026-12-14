@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>OLYPHANTS CODE</title>
+<style>
+:root{color-scheme:dark;--bg:#050608;--panel:#0a0c10;--text:#e6edf3;--dim:#8b949e;--line:#21262d;--accent:#38bdf8;--ok:#7ee787;--err:#ff7b72;--warn:#f0b429;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:10px;display:flex;flex-direction:column;overflow:hidden;height:100dvh}
+.term-top{display:flex;align-items:center;gap:6px;padding:5px 8px;border-bottom:1px solid var(--line);background:var(--panel);flex:none}
+.arrow{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;color:var(--text);text-decoration:none;flex:none}
+.arrow svg{width:15px;height:15px}
+.arrow:hover,.arrow:focus-visible{border-color:var(--accent);outline:none}
+.term-title{flex:1;text-align:center;margin:0;font-size:11.5px;letter-spacing:.14em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(100deg,#22d3ee 0%,#e0f2fe 20%,#a78bfa 45%,#f0abfc 70%,#22d3ee 100%);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+.wt-lockup{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.wt-lockup svg{flex:none;display:block;overflow:visible}
+.wt-lockup .pq-mini{width:32px;height:35px}
+.wt-wordmark{width:66px;height:28px}
+.wt-terminal{display:inline-block;color:#F5EFE4;font-weight:700}
+.wt-terminal span{display:inline-block;opacity:0}
+.wt-t1{animation:wtL1 6s ease-out infinite}
+.wt-t2{animation:wtL2 6s ease-out infinite}
+.wt-t3{animation:wtL3 6s ease-out infinite}
+.wt-t4{animation:wtL4 6s ease-out infinite}
+.wt-t5{animation:wtL5 6s ease-out infinite}
+.wt-t6{animation:wtL6 6s ease-out infinite}
+.wt-t7{animation:wtL7 6s ease-out infinite}
+.wt-t8{animation:wtL8 6s ease-out infinite}
+@keyframes wtL1{0%,52%{opacity:0;transform:translateX(45px)}56%{opacity:1;transform:translateX(-3px)}59%,93%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes wtL2{0%,56%{opacity:0;transform:translateX(45px)}60%{opacity:1;transform:translateX(-3px)}63%,93%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes wtL3{0%,60%{opacity:0;transform:translateX(45px)}64%{opacity:1;transform:translateX(-3px)}67%,93%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes wtL4{0%,64%{opacity:0;transform:translateX(45px)}68%{opacity:1;transform:translateX(-3px)}71%,93%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes wtL5{0%,68%{opacity:0;transform:translateX(45px)}72%{opacity:1;transform:translateX(-3px)}75%,93%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes wtL6{0%,72%{opacity:0;transform:translateX(45px)}76%{opacity:1;transform:translateX(-3px)}79%,93%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes wtL7{0%,76%{opacity:0;transform:translateX(45px)}80%{opacity:1;transform:translateX(-3px)}83%,93%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes wtL8{0%,80%{opacity:0;transform:translateX(45px)}84%{opacity:1;transform:translateX(-3px)}87%,93%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+.pq-mf{animation:pqMbob 1.8s ease-in-out infinite}
+@keyframes pqMbob{50%{transform:translateY(-1px)}}
+.pq-me{transform-origin:12px 10px;animation:pqMblink 3.6s infinite}
+@keyframes pqMblink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.pq-mp{animation:pqMlook 4s ease-in-out infinite}
+@keyframes pqMlook{0%,100%{transform:translate(0,0)}30%{transform:translate(-1.2px,-.6px)}65%{transform:translate(1.2px,.4px)}}
+.pq-ma1{transform-origin:5px 11px;animation:pqMwa 1.2s ease-in-out infinite}
+.pq-ma2{transform-origin:19px 11px;animation:pqMwb 1.2s ease-in-out infinite}
+@keyframes pqMwa{50%{transform:rotate(-18deg)}}
+@keyframes pqMwb{50%{transform:rotate(18deg)}}
+@media (prefers-reduced-motion:reduce){.wt-terminal span{animation:none;opacity:1}.pq-mf,.pq-me,.pq-mp,.pq-ma1,.pq-ma2{animation:none}}
+.controls{display:flex;align-items:center;gap:2px;flex:none}
+.ctl{width:25px;height:25px;padding:0;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:var(--dim);cursor:pointer;flex:none}
+.ctl svg{width:13px;height:13px;display:block}
+.ctl:hover,.ctl:focus-visible{color:var(--text);background:rgba(56,189,248,.12);outline:none}
+  .ctl:disabled{opacity:.4;cursor:default}
+  .ctl.on{color:#7ee787;background:rgba(46,160,67,.28)}
+.term{flex:1;min-height:0;display:flex;flex-direction:column}
+#out{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 10px;line-height:1.45;white-space:pre-wrap;word-break:break-word;scrollbar-width:thin;scrollbar-color:#30363d transparent;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#out *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#out .ln-no,#out .ln-no-old,#out .ln-no-new,#out .ts,#out .q-ts,#out .thinking-label{-webkit-user-select:none;user-select:none}
+.row{margin:0}
+.row.sys{color:var(--dim)}
+.row.cmd{color:var(--text)}
+.row.out{color:#c9d1d9}
+.row.ok{color:var(--ok)}
+.row.err{color:var(--err)}
+.think{display:flex;align-items:center;gap:6px;padding:2px 10px 0;margin-bottom:calc(3 * 1.45em);color:#f0b429;font-size:10px;flex:none}
+.think[hidden]{display:none}
+.think-square{position:relative;width:7px;height:7px;flex:none}
+.think-square i{position:absolute;width:2px;height:2px;border-radius:50%;background:#f0b429;animation:oly-think-dot 1.2s linear infinite}
+.think-square i:nth-child(1){left:0;top:0;animation-delay:0s}
+.think-square i:nth-child(2){right:0;top:0;animation-delay:.3s}
+.think-square i:nth-child(3){right:0;bottom:0;animation-delay:.6s}
+.think-square i:nth-child(4){left:0;bottom:0;animation-delay:.9s}
+@keyframes oly-think-dot{0%,100%{opacity:.15}25%{opacity:1}50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.think-square i{animation:none;opacity:.6}}
+.tok-k{color:#d2a8ff}
+.tok-f{color:#79c0ff}
+.tok-t{color:#a5d6ff}
+.tok-s{color:#7ee787}
+.tok-n{color:#e3b341}
+.tok-b{color:#ffa657}
+.tok-c{color:#8b949e;font-style:italic}
+.tok-o{color:#ff9492}
+.tok-v{color:#e6edf3}
+.tok-e{color:#f85149}
+.sep{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(42,48,74,.9)}
+.sep .sep-brand{color:var(--warn);font-weight:700}
+.sep .sep-mark{color:var(--ok);font-weight:700}
+.sep .sep-path{color:var(--dim)}
+#stt{flex:none;min-height:14px;padding:2px 10px;color:var(--dim);font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid rgba(33,38,45,.6)}
+#stt.bad{color:var(--err)}
+.build-brand{color:#a78bfa;font-weight:700}
+.oly-load{display:inline-flex;align-items:center;gap:.04em;height:1em;line-height:1;vertical-align:-.12em;margin-left:.35em}
+.oly-load-cell{position:relative;width:.34em;height:.34em;flex:none;display:inline-block}
+.oly-load-cell::before{content:"";position:absolute;left:0;right:0;top:50%;height:.09em;transform:translateY(-50%);background:#58a6ff;opacity:.35}
+.oly-load-cell.oly-on::before{top:0;height:100%;transform:none;opacity:1}
+#stt.good{color:var(--ok)}
+#stt.run{color:var(--warn)}
+.inputline{display:flex;align-items:flex-start;gap:6px;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--panel);flex:none}
+.prompt{display:flex;align-items:center;gap:5px;padding:6px 0 0;line-height:1.45;flex:none;font-size:9.5px}
+.prompt .sess{color:var(--accent);font-weight:700;white-space:nowrap}
+.prompt .ps{color:var(--ok)}
+.confirm-box{flex:none;margin:6px 10px 0;padding:8px 10px;border:1px solid var(--warn);border-radius:8px;background:#171205;color:var(--text)}
+.confirm-box[hidden]{display:none}
+.confirm-q{font-size:10.5px;line-height:1.5;margin-bottom:6px;white-space:pre-wrap;word-break:break-word}
+.confirm-opts{display:flex;flex-wrap:wrap;gap:6px}
+.confirm-opt{font:inherit;font-size:10px;padding:5px 10px;border-radius:7px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.confirm-opt:hover,.confirm-opt:focus-visible{background:var(--accent);color:#04121d}
+.perm-box{margin:6px 10px;padding:8px 10px;border:1px solid var(--warn);border-radius:10px;background:#171205;color:var(--text)}
+.perm-title{font-size:12px;font-weight:700;margin-bottom:4px}
+.perm-detail{font-size:11px;line-height:1.5;color:var(--text);word-break:break-word}
+.perm-patterns{font-size:11px;line-height:1.5;color:var(--dim);word-break:break-all;margin-top:2px}
+.perm-btns{display:flex;gap:8px;margin-top:8px}
+.perm-btn{flex:1;min-height:26px;padding:4px 6px;border-radius:7px;font:700 10px system-ui,sans-serif;cursor:pointer;background:transparent}
+.perm-allow{border:1.5px solid var(--ok);color:var(--ok)}
+.perm-deny{border:1.5px solid var(--err);color:var(--err)}
+.perm-btn:disabled{opacity:.45;cursor:default}
+.perm-btn:active:not(:disabled){filter:brightness(1.5)}
+.perm-done{font-size:11px;color:var(--dim);margin-top:6px}
+.load-more{flex:none;margin:8px 10px 0;padding:4px 10px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--dim);font:inherit;font-size:9.5px;cursor:pointer;align-self:flex-start}
+.load-more[hidden]{display:none}
+.load-more:disabled{opacity:.4;cursor:default}
+.queue-box{flex:none;margin:6px 10px 0;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--dim)}
+.queue-box[hidden]{display:none}
+.queue-title{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.queue-list{display:flex;flex-direction:column;gap:4px;max-height:120px;overflow-y:auto}
+.queue-item{display:flex;align-items:center;gap:7px;font-size:10px;line-height:1.4}
+.q-status{flex:none;font-weight:700;font-size:9px;padding:1px 6px;border-radius:999px;border:1px solid var(--line)}
+.q-waiting{color:var(--warn);border-color:var(--warn)}
+.q-running{color:var(--accent);border-color:var(--accent)}
+.q-done{color:var(--ok);border-color:var(--ok)}
+.q-failed{color:var(--err);border-color:var(--err)}
+.q-cancelled{color:var(--dim)}
+.q-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+.q-cancel{flex:none;font:inherit;font-size:9.5px;padding:2px 7px;border-radius:6px;border:1px solid var(--err);background:transparent;color:var(--err);cursor:pointer}
+.q-cancel:disabled{opacity:.4;cursor:default}
+.row.code-row{display:flex}
+.row.diff-row{display:flex}
+.ln-no{flex:0 0 3.4em;text-align:right;padding-right:10px;color:var(--dim);user-select:none;-webkit-user-select:none}
+.ln-no-old,.ln-no-new{flex:0 0 2.8em;text-align:right;padding-right:8px;color:var(--dim);user-select:none;-webkit-user-select:none}
+.ln-code{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word}
+.row a{color:var(--accent);text-decoration:underline;word-break:break-all}
+.row code{background:rgba(255,255,255,.07);padding:0 3px;border-radius:3px}
+.md-table-wrap{overflow-x:auto;max-width:100%}
+.md-table{border-collapse:collapse;margin:2px 0}
+.md-table th,.md-table td{border:1px solid var(--line);padding:3px 7px;text-align:left;vertical-align:top;word-break:break-word}
+.md-table th{color:var(--text);background:rgba(255,255,255,.04)}
+.md-img{display:block;max-width:100%;width:auto;height:auto;max-height:240px;object-fit:contain;border-radius:6px;margin:2px 0}
+.md-img-fallback{color:var(--dim)}
+.ts-row{margin:3px 0 0;color:var(--dim)}
+.ts{font-size:8.5px;letter-spacing:.02em;user-select:none;-webkit-user-select:none}
+.q-ts{flex:none;font-size:8.5px;color:var(--dim);user-select:none;-webkit-user-select:none}
+.attach-btn{flex:none;background:transparent;border:0;color:var(--dim);font-size:14px;cursor:pointer;padding:4px 2px;align-self:flex-start}
+.attach-bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 10px 0}
+.attach-bar[hidden]{display:none}
+.attach-chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 5px 3px 4px;font-size:9.5px;color:var(--text);max-width:100%}
+.attach-chip img{width:22px;height:22px;object-fit:cover;border-radius:50%;flex:none}
+.attach-chip .a-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}
+.attach-chip .a-size{color:var(--dim);flex:none}
+.attach-x{flex:none;background:transparent;border:0;color:var(--err);cursor:pointer;font:inherit;padding:0 2px}
+.draft-hint{display:none;flex:none;font-size:8.5px;color:var(--dim);align-self:center;user-select:none;-webkit-user-select:none}
+.draft-hint:not([hidden]){display:block}
+.row.diff-del{background:rgba(255,90,90,.13)}
+.row.diff-add{background:rgba(90,255,150,.12)}
+.row.diff-head{color:var(--dim)}
+#input{flex:1;min-width:0;min-height:32px;max-height:34vh;resize:none;background:transparent;border:0;outline:none;color:var(--text);font:inherit;line-height:1.45;padding:6px 2px;caret-color:var(--accent);overflow-y:auto}
+#input::placeholder{color:#4d5560}
+@media (max-width:520px){.term-title{letter-spacing:.08em}.prompt .sess{font-size:10.5px}.wt-lockup .pq-mini{width:26px;height:28px}.wt-wordmark{width:52px;height:22px}.wt-terminal{font-size:10px}}
+</style>
+</head>
+<body>
+<header class="term-top">
+  <h1 class="term-title"><span class="wt-lockup"><svg class="pq-mini" viewBox="0 0 24 26" aria-hidden="true">
+      <g class="pq-mf">
+        <path class="pq-ma1" d="M5.1 11.6 Q0.3 10.9 -1 3.5" fill="none" stroke="#DE7612" stroke-width="1.6" stroke-linecap="round"/>
+        <path class="pq-ma2" d="M19.8 12.1 Q23.9 11.6 25.5 5.9" fill="none" stroke="#DE7612" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M9.3 19.8 L7.9 25.2" fill="none" stroke="#DE7612" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M15.2 19.8 L16.6 25.2" fill="none" stroke="#DE7612" stroke-width="1.6" stroke-linecap="round"/>
+        <circle class="pq-mglow" cx="12" cy="10" r="11" fill="none" stroke="#F28A1C" stroke-width="1" opacity="0"/>
+        <rect x="4" y="2" width="16" height="18" rx="4.8" fill="#F28A1C" stroke="#2B1B0E" stroke-width="1"/>
+        <g class="pq-me"><circle cx="12" cy="10" r="5" fill="#fff" stroke="#2B1B0E" stroke-width="0.9"/><circle class="pq-mp" cx="12.6" cy="10.4" r="2.4" fill="#2B1B0E"/></g>
+        <path d="M9.7 17.3 Q12 19 14.3 17.3" fill="none" stroke="#2B1B0E" stroke-width="0.8" stroke-linecap="round"/>
+      </g></svg><svg class="topbar-olyp-svg wt-wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 6.0 253.9 108.3" role="img" aria-label="Olyp’s, mata menggelinding masuk, garis miring mengayun lalu huruf l jatuh">
+        <style>
+          .ob-d{fill:#F5EFE4}.ob-a{fill:#FF8C42}
+          .ob-all{animation:ob-all 6s infinite linear}
+          .ob-ring,.ob-eyein,.ob-eyeb,.ob-cut,.ob-el,.ob-g1,.ob-g2,.ob-g3,.ob-g4{transform-box:fill-box;transform-origin:center}
+          .ob-eyeb{animation:ob-blink 6s infinite ease-in-out}
+          .ob-pupil{animation:ob-look 6s infinite ease-in-out}
+          @keyframes ob-all{0%{opacity:0}3%,93%{opacity:1}98%,100%{opacity:0}}
+          @keyframes ob-blink{0%,72%,78%,100%{transform:scaleY(1)}75%{transform:scaleY(.1)}}
+          .ob-ring{animation:ob-r 6s infinite ease-out}
+          .ob-eyein{animation:ob-ei 6s infinite ease-out}
+          .ob-cut{transform-origin:0% 100%;animation:ob-sw 6s infinite ease-in-out}
+          .ob-el{transform-origin:50% 100%;animation:ob-ld 6s infinite ease-out}
+          .ob-g1,.ob-g2,.ob-g3,.ob-g4{transform-origin:50% 100%}
+          .ob-g1{animation:ob-p1 6s infinite ease-out}.ob-g2{animation:ob-p2 6s infinite ease-out}.ob-g3{animation:ob-p3 6s infinite ease-out}.ob-g4{animation:ob-p4 6s infinite ease-out}
+          @keyframes ob-r{0%{transform:scale(0)}10%{transform:scale(1.12)}14%,100%{transform:scale(1)}}
+          @keyframes ob-ei{0%,8%{transform:translateX(-70px) rotate(-360deg);opacity:0}9%{opacity:1}22%,100%{transform:none;opacity:1}}
+          @keyframes ob-sw{0%,19.9%{opacity:0;transform:rotate(-90deg)}20%{opacity:1;transform:rotate(-90deg)}30%{opacity:1;transform:rotate(8deg)}33%{opacity:1;transform:rotate(0)}36%,100%{opacity:0;transform:rotate(0)}}
+          @keyframes ob-ld{0%,30%{opacity:0;transform:translateY(-45px)}36%{opacity:1;transform:translateY(3px)}39%,100%{opacity:1;transform:none}}
+          @keyframes ob-look{0%,20%{transform:translate(0,0)}24%,34%{transform:translate(-2px,-3px)}38%,62%{transform:translate(6px,1px)}72%,100%{transform:translate(0,0)}}
+          @keyframes ob-p1{0%,36%{opacity:0;transform:translateX(45px)}40%{opacity:1;transform:translateX(-3px)}43%,100%{opacity:1;transform:none}}
+          @keyframes ob-p2{0%,40%{opacity:0;transform:translateX(45px)}44%{opacity:1;transform:translateX(-3px)}47%,100%{opacity:1;transform:none}}
+          @keyframes ob-p3{0%,44%{opacity:0;transform:translateX(45px)}48%{opacity:1;transform:translateX(-3px)}51%,100%{opacity:1;transform:none}}
+          @keyframes ob-p4{0%,48%{opacity:0;transform:translateX(45px)}52%{opacity:1;transform:translateX(-3px)}55%,100%{opacity:1;transform:none}}
+          @media (prefers-reduced-motion:reduce){.ob-all,.ob-ring,.ob-eyein,.ob-eyeb,.ob-cut,.ob-el,.ob-g1,.ob-g2,.ob-g3,.ob-g4,.ob-pupil{animation:none}}
+        </style>
+        <g class="ob-all"><g>
+          <g transform="translate(0 21) scale(0.8556) translate(-6 -2)">
+            <circle class="ob-ring" cx="50" cy="52" r="36" fill="none" stroke="#F5EFE4" stroke-width="12"/>
+            <line class="ob-cut" x1="10" y1="92" x2="92" y2="10" stroke="#FF8C42" stroke-width="8" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(0 21) scale(0.8556) translate(-6 -2)"><g class="ob-eyein"><g class="ob-eyeb"><circle class="ob-eye" cx="47" cy="57" r="17" fill="#FFFFFF" stroke="#F5EFE4" stroke-width="4"/><g class="ob-pupil"><circle cx="50" cy="59" r="8" fill="#2B1A0E"/><circle cx="53" cy="56" r="2.6" fill="#FFFFFF"/></g></g></g></g>
+          <path class="ob-el ob-d" d="M96.31 37.9V89.7H84.34V37.9Z"/>
+          <g class="ob-g1"><path class="ob-d" d="M143.49 50.64 118.99 108.25H106.11L115.07 88.37L99.18 50.64H112.55L121.58 75.07L130.54 50.64Z"/></g>
+          <g class="ob-g2"><path class="ob-d" d="M170.44 50.08Q175.27 50.08 179.19 52.53Q183.11 54.98 185.385 59.53Q187.66 64.08 187.66 70.1Q187.66 76.12 185.385 80.705Q183.11 85.29 179.19 87.775Q175.27 90.26 170.44 90.26Q166.38 90.26 163.265 88.58Q160.15 86.9 158.4 84.24V108.32H146.43V50.64H158.4V56.17Q160.15 53.44 163.23 51.76Q166.31 50.08 170.44 50.08ZM166.87 60.51Q163.3 60.51 160.815 63.1Q158.33 65.69 158.33 70.17Q158.33 74.65 160.815 77.24Q163.3 79.83 166.87 79.83Q170.44 79.83 172.96 77.205Q175.48 74.58 175.48 70.1Q175.48 65.62 172.995 63.065Q170.51 60.51 166.87 60.51Z"/></g>
+          <g class="ob-g3"><path class="ob-a" d="M195.29 40.56H207.54L199.7 59.32H191.65Z"/></g>
+          <g class="ob-g4"><path class="ob-a" d="M211.04 76.89H222.87Q223.08 78.92 224.76 80.18Q226.44 81.44 228.89 81.44Q231.13 81.44 232.355 80.565Q233.58 79.69 233.58 78.29Q233.58 76.61 231.83 75.805Q230.08 75 226.16 74.02Q221.96 73.04 219.16 71.955Q216.36 70.87 214.33 68.525Q212.3 66.18 212.3 62.19Q212.3 58.83 214.155 56.065Q216.01 53.3 219.615 51.69Q223.22 50.08 228.19 50.08Q235.54 50.08 239.775 53.72Q244.01 57.36 244.64 63.38H233.58Q233.3 61.35 231.795 60.16Q230.29 58.97 227.84 58.97Q225.74 58.97 224.62 59.775Q223.5 60.58 223.5 61.98Q223.5 63.66 225.285 64.5Q227.07 65.34 230.85 66.18Q235.19 67.3 237.92 68.385Q240.65 69.47 242.715 71.885Q244.78 74.3 244.85 78.36Q244.85 81.79 242.925 84.485Q241 87.18 237.395 88.72Q233.79 90.26 229.03 90.26Q223.92 90.26 219.93 88.51Q215.94 86.76 213.63 83.715Q211.32 80.67 211.04 76.89Z"/></g>
+        </g></g>
+      </svg><span class="wt-terminal"><span class="wt-t1">t</span><span class="wt-t2">e</span><span class="wt-t3">r</span><span class="wt-t4">m</span><span class="wt-t5">i</span><span class="wt-t6">n</span><span class="wt-t7">a</span><span class="wt-t8">l</span></span></span></h1>
+  <div class="controls">
+    <button class="ctl" id="stopBtn" type="button" title="Stop pekerjaan" aria-label="Stop pekerjaan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" fill="currentColor"></rect></svg>
+    </button>
+    <button class="ctl" id="cleanBtn" type="button" title="Bersihkan tampilan" aria-label="Bersihkan tampilan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 15.5 12.8 7.2a2.7 2.7 0 0 1 3.8 0l1.4 1.4a2.7 2.7 0 0 1 0 3.8L10.5 20H7l-2.5-2.5a1.4 1.4 0 0 1 0-2Z"></path><path d="M9.5 10.5l4.4 4.4"></path><path d="M12 20h8"></path></svg>
+    </button>
+    <button class="ctl" id="delBtn" type="button" title="Hapus session" aria-label="Hapus session">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M7 7l1 13h8l1-13"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+    </button>
+    <button class="ctl" id="newSessionBtn" type="button" title="Sesi baru (ringkasan serah terima otomatis)" aria-label="Sesi baru">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+    </button>
+    <button class="ctl" id="dlBtn" type="button" title="Unduh file hasil (index.html)" aria-label="Unduh file hasil">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M4 21h16"></path></svg>
+    </button>
+    <button class="ctl" id="filterBtn" type="button" title="Saringan 30 aturan" aria-label="Saringan 30 aturan" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6.2 7.2V19l-3.6 2v-8.8Z"></path></svg>
+    </button>
+  </div>
+</header>
+<main class="term">
+  <button class="load-more" id="loadMore" type="button" hidden>&#10216; Muat riwayat lama</button>
+  <div id="out" aria-live="polite"></div>
+  <div class="think" id="think" hidden aria-hidden="true"><span id="thinkLabel">berpikir…</span><span class="think-square"><i></i><i></i><i></i><i></i></span></div>
+  <div id="stt" aria-live="polite"><span class="oly-load" id="oly-load" aria-hidden="true"></span></div>
+  <div class="confirm-box" id="confirmBox" hidden>
+    <div class="confirm-q" id="confirmQ"></div>
+    <div class="confirm-opts" id="confirmOpts"></div>
+  </div>
+  <div class="queue-box" id="queueBox" hidden>
+    <div class="queue-title">Antrean prompt</div>
+    <div class="queue-list" id="queueList"></div>
+  </div>
+  <div class="attach-bar" id="attachBar" hidden></div>
+  <form class="inputline" id="form" autocomplete="off">
+    <button type="button" class="attach-btn" id="attachBtn" aria-label="Lampirkan file" title="Lampirkan file/gambar">📎</button>
+    <input type="file" id="attachInput" multiple hidden accept=".png,.jpg,.jpeg,.gif,.webp,.txt,.md,.pdf,.json,.csv,.log,.py,.js,.ts,.tsx,.jsx,.html,.htm,.css,.xml,.yml,.yaml,.svg">
+    <textarea id="input" rows="1" placeholder="Tulis instruksi…" aria-label="Instruksi" autocomplete="off" autocapitalize="off"></textarea>
+    <span class="draft-hint" id="draftHint" hidden></span>
+  </form>
+</main>
+<script>
+(function () {
+  "use strict";
+  var JUMLAH_SEL = 8;
+  var SEL_MENYALA = 6;
+  var KECEPATAN_MS = 120;
+  var root = document.getElementById("oly-load");
+  if (!root) return;
+  var sel = [];
+  var posisi = 0;
+  var arah = 1;
+  var timer = null;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (var i = 0; i < JUMLAH_SEL; i++) {
+    var cell = document.createElement("span");
+    cell.className = "oly-load-cell";
+    root.appendChild(cell);
+    sel.push(cell);
+  }
+  function gambar() {
+    sel.forEach(function (cell) { cell.classList.remove("oly-on"); cell.style.opacity = ""; });
+    for (var k = 0; k < SEL_MENYALA; k++) {
+      var index = posisi + k;
+      if (index < 0 || index >= JUMLAH_SEL) continue;
+      var dariDepan = arah === 1 ? (SEL_MENYALA - 1 - k) : k;
+      sel[index].classList.add("oly-on");
+      sel[index].style.opacity = String(Math.max(0.22, 1 - dariDepan * 0.16));
+    }
+  }
+  function langkah() {
+    var berikut = posisi + arah;
+    if (berikut < 0) { arah = 1; berikut = 0; }
+    else if (berikut > JUMLAH_SEL - SEL_MENYALA) { arah = -1; berikut = JUMLAH_SEL - SEL_MENYALA; }
+    posisi = berikut;
+    gambar();
+  }
+  function diam() {
+    if (timer) { clearInterval(timer); timer = null; }
+    sel.forEach(function (cell) { cell.classList.remove("oly-on"); cell.style.opacity = ""; });
+    posisi = 0;
+    arah = 1;
+  }
+  window.olyLoadingMulai = function () {
+    root.classList.add("oly-aktif");
+    if (reduced) { posisi = 0; arah = 1; gambar(); return; }
+    if (timer) return;
+    gambar();
+    timer = setInterval(langkah, KECEPATAN_MS);
+  };
+  window.olyLoadingBerhenti = function () {
+    root.classList.remove("oly-aktif");
+    diam();
+  };
+  diam();
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var parts = location.pathname.split("/").filter(Boolean);
+  var wpId = parts[1] || "";
+  var out = document.getElementById("out");
+  var statusEl = document.getElementById("stt");
+  var form = document.getElementById("form");
+  var input = document.getElementById("input");
+
+  if (!wpId) { document.body.textContent = "WP tidak ditemukan."; return; }
+  var csrf = "";
+  var cursorSeq = 0;
+  var oldestSeq = 0;
+  var grpContainer = null;
+  var grpSeqTo = 0;
+  var grpRole = null;
+  var loadedOnce = false;
+  var loadingOlder = false;
+  var moreBefore = false;
+  var errStreak = 0;
+  var MAX_ROWS = 400;
+  var renderOut = out;
+  var loadMoreBtn = document.getElementById("loadMore");
+  var polling = false;
+  var pendingEchoes = [];
+  var folder = "";
+  var lastEntryRole = null;
+  var lastWasSep = false;
+  var running = false;
+  var posting = false;
+  var timer = null;
+  var filterBtn = document.getElementById("filterBtn");
+  var ruleFilterOn = false;
+  var filterBusy = false;
+  function setFilterUI(on) {
+    ruleFilterOn = !!on;
+    if (!filterBtn) return;
+    filterBtn.classList.toggle("on", ruleFilterOn);
+    filterBtn.setAttribute("aria-pressed", ruleFilterOn ? "true" : "false");
+  }
+
+  fetch("/api/me", { credentials: "same-origin" })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (d) { csrf = String((d && d.csrf) || ""); })
+    .catch(function () {});
+
+  function api(path, options) {
+    var init = options || {};
+    init.credentials = "same-origin";
+    return fetch(path, init).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (!r.ok) throw new Error((data && (data.error || data.message)) || ("HTTP " + r.status));
+        return data;
+      });
+    });
+  }
+
+  function post(path, body) {
+    return api(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
+      body: JSON.stringify(body || {})
+    });
+  }
+
+  var PERM_LABELS = {
+    external_directory: "mengakses folder di luar WP ini",
+    read: "membaca file",
+    edit: "mengubah file",
+    bash: "menjalankan perintah terminal",
+    webfetch: "mengambil halaman dari internet",
+    websearch: "mencari di internet",
+    task: "menjalankan subagent",
+    skill: "memuat skill",
+    question: "bertanya kepadamu",
+    doom_loop: "mengulang aksi yang sama tiga kali",
+    glob: "mencari file",
+    grep: "mencari isi file",
+    lsp: "menjalankan pemeriksaan kode"
+  };
+  var resolvedPermissions = {};
+  function permDoneText(info) {
+    if (info && info.reason === "timeout") return "Ditolak otomatis karena waktu habis.";
+    if (info && info.reply === "once") return "Kamu mengizinkan sekali.";
+    if (info && info.reply === "reject") return "Kamu menolak.";
+    return "Sudah dijawab.";
+  }
+  function permActionLabel(perm) {
+    return PERM_LABELS[perm] || ("melakukan aksi (" + String(perm || "?") + ")");
+  }
+  function markPermissionResolved(box, info) {
+    if (!box) return;
+    var btns = box.querySelector(".perm-btns");
+    if (btns) btns.remove();
+    var done = box.querySelector(".perm-done");
+    if (!done) {
+      done = document.createElement("div");
+      done.className = "perm-done";
+      box.appendChild(done);
+    }
+    done.textContent = permDoneText(info);
+  }
+  function renderPermissionBox(data) {
+    var box = document.createElement("div");
+    box.className = "perm-box";
+    box.setAttribute("data-perm-id", String(data.id || ""));
+    var title = document.createElement("div");
+    title.className = "perm-title";
+    title.textContent = "OLYP. CODE meminta izin";
+    box.appendChild(title);
+    var detail = document.createElement("div");
+    detail.className = "perm-detail";
+    detail.textContent = "Aksi: " + permActionLabel(data.permission);
+    box.appendChild(detail);
+    var patterns = Array.isArray(data.patterns) ? data.patterns : [];
+    if (patterns.length) {
+      var pat = document.createElement("div");
+      pat.className = "perm-patterns";
+      pat.textContent = patterns.join("\n");
+      box.appendChild(pat);
+    }
+    var resolved = resolvedPermissions[data.id];
+    if (resolved) {
+      markPermissionResolved(box, resolved);
+      renderOut.appendChild(box);
+      return;
+    }
+    var btns = document.createElement("div");
+    btns.className = "perm-btns";
+    var allowBtn = document.createElement("button");
+    allowBtn.type = "button";
+    allowBtn.className = "perm-btn perm-allow";
+    allowBtn.textContent = "Izinkan Sekali";
+    var denyBtn = document.createElement("button");
+    denyBtn.type = "button";
+    denyBtn.className = "perm-btn perm-deny";
+    denyBtn.textContent = "Tolak";
+    function answer(reply) {
+      allowBtn.disabled = true;
+      denyBtn.disabled = true;
+      setStatus("mengirim jawaban izin…", "run");
+      post("/api/wp/permission/answer", { id: wpId, permission_id: data.id, reply: reply })
+        .then(function () {
+          resolvedPermissions[data.id] = { reply: reply };
+          markPermissionResolved(box, { reply: reply });
+          setStatus("OLYP. CODE siap", "");
+          schedule(150);
+        })
+        .catch(function (error) {
+          setStatus(error.message, "bad");
+          if (/sudah dijawab/i.test(error.message)) {
+            resolvedPermissions[data.id] = { reply: reply };
+            markPermissionResolved(box, { reply: reply });
+          } else {
+            allowBtn.disabled = false;
+            denyBtn.disabled = false;
+          }
+        });
+    }
+    allowBtn.addEventListener("click", function () { answer("once"); });
+    denyBtn.addEventListener("click", function () { answer("reject"); });
+    btns.appendChild(allowBtn);
+    btns.appendChild(denyBtn);
+    box.appendChild(btns);
+    renderOut.appendChild(box);
+  }
+  function handlePermissionEntry(entry) {
+    var text = String((entry && entry.text) || "");
+    var payload = text.slice(text.indexOf("⟧") + 1);
+    var data;
+    try { data = JSON.parse(payload); } catch (e) { return false; }
+    if (text.indexOf("⟦permission-resolved⟧") === 0) {
+      resolvedPermissions[data.id] = data;
+      var box = out.querySelector('[data-perm-id="' + String(data.id).replace(/"/g, "") + '"]');
+      markPermissionResolved(box, data);
+      return true;
+    }
+    if (text.indexOf("⟦permission⟧") === 0) {
+      var cont = entryContainerFor(entry);
+      var savedTarget = renderOut;
+      renderOut = cont;
+      renderPermissionBox(data);
+      renderOut = savedTarget;
+      return true;
+    }
+    return false;
+  }
+
+  function nearBottom() {
+    return out.scrollHeight - out.scrollTop - out.clientHeight < 56;
+  }
+
+  function line(text, cls) {
+    var stick = nearBottom() && (renderOut === out || renderOut.parentNode === out);
+    var row = document.createElement("p");
+    row.className = "row " + (cls || "out");
+    row.textContent = String(text == null ? "" : text);
+    renderOut.appendChild(row);
+    if (stick) out.scrollTop = out.scrollHeight;
+    return row;
+  }
+
+  var olyLoadEl = document.getElementById("oly-load");
+
+  function setStatus(text, kind) {
+    statusEl.textContent = "";
+    statusEl.className = kind || "";
+    var value = String(text || "");
+    var prefix = "OLYP. CODE";
+    if (value.indexOf(prefix) === 0) {
+      var mark = document.createElement("span");
+      mark.className = "sep-brand";
+      mark.textContent = prefix;
+      statusEl.appendChild(mark);
+      var ring = document.createElement("span");
+      ring.className = "sep-mark";
+      ring.textContent = " \u00d8 ";
+      statusEl.appendChild(ring);
+      statusEl.appendChild(document.createTextNode(value.slice(prefix.length)));
+    } else {
+      statusEl.textContent = value;
+    }
+    if (kind === "run") {
+      if (olyLoadEl) statusEl.appendChild(olyLoadEl);
+      if (window.olyLoadingMulai) window.olyLoadingMulai();
+    } else if (window.olyLoadingBerhenti) {
+      window.olyLoadingBerhenti();
+    }
+  }
+
+  function setBusy(value) {
+    running = !!value;
+    // Jangan auto-focus kolom ketik: di HP itu memunculkan keyboard QWERTY
+    // setiap kali pekerjaan selesai, termasuk saat pemilik sedang menyeleksi teks.
+  }
+
+  function autoGrow() {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, Math.round(window.innerHeight * 0.34)) + "px";
+  }
+
+  function separator() {
+    if (!folder) return;
+    var row = document.createElement("p");
+    row.className = "row sep";
+    var brand = document.createElement("span");
+    brand.className = "sep-brand";
+    brand.textContent = "OLYP. CODE";
+    var mark = document.createElement("span");
+    mark.className = "sep-mark";
+    mark.textContent = " \u00d8 ";
+    var path = document.createElement("span");
+    path.className = "sep-path";
+    path.textContent = folder;
+    row.appendChild(brand);
+    row.appendChild(mark);
+    row.appendChild(path);
+    out.appendChild(row);
+    out.scrollTop = out.scrollHeight;
+  }
+
+  var HL_KW = {
+    py: "and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case",
+    js: "async await break case catch class const continue debugger default delete do else export extends finally for from function get if import in instanceof let new of return set static super switch this throw try typeof var void while with yield",
+    ts: "async await break case catch class const continue declare default delete do else enum export extends finally for from function get if implements import in instanceof interface keyof let namespace new of private protected public readonly return set static super switch this throw try type typeof var void while with yield",
+    sh: "if then else elif fi for while until do done case esac function return exit local export readonly in select time",
+    sql: "select from where insert into values update set delete create table alter drop index join left right inner outer on group by order having limit offset union all distinct as and or not null is like between exists case when then end primary key foreign references begin commit rollback",
+    yaml: "",
+    json: "",
+    css: "",
+    html: "",
+    md: ""
+  };
+  var HL_BOOL = {
+    py: "true false none",
+    js: "true false null undefined",
+    ts: "true false null undefined",
+    sh: "true false",
+    sql: "true false null",
+    yaml: "true false null yes no on off",
+    json: "true false null"
+  };
+  var HL_TYPE = {
+    py: "str int float bool list dict tuple set bytes object",
+    js: "string number boolean object array promise map set date regexp",
+    ts: "string number boolean object array promise map set date regexp any unknown never void",
+    sql: "int integer text varchar char boolean date timestamp numeric decimal json",
+    sh: "",
+    yaml: "",
+    json: "",
+    css: "",
+    html: "",
+    md: ""
+  };
+  var HL_COMMENT = { py: "#", sh: "#", yaml: "#", sql: "--", js: "//", ts: "//", json: "//", css: "/*", html: "", md: "" };
+  var HL_ALIAS = {
+    python: "py", py: "py", javascript: "js", js: "js", typescript: "ts", ts: "ts",
+    html: "html", htm: "html", xml: "html", svg: "html", css: "css", json: "json",
+    jsonc: "json", yaml: "yaml", yml: "yaml", bash: "sh", sh: "sh", shell: "sh",
+    zsh: "sh", sql: "sql", md: "md", markdown: "md"
+  };
+
+  function hlEsc(text) {
+    return String(text).replace(/[&<>]/g, function (ch) {
+      return ch === "&" ? "&amp;" : ch === "<" ? "&lt;" : "&gt;";
+    });
+  }
+
+  function hlSpan(cls, text) {
+    return '<span class="tok-' + cls + '">' + hlEsc(text) + "</span>";
+  }
+
+  function hlWords(value) {
+    return value ? value.split(/\s+/) : [];
+  }
+
+  function hlGeneric(code, lang) {
+    var spec = HL_ALIAS[lang] || lang || "";
+    var keywords = hlWords(HL_KW[spec]);
+    var booleans = hlWords(HL_BOOL[spec]);
+    var types = hlWords(HL_TYPE[spec]);
+    var comment = HL_COMMENT[spec] || "";
+    var out = "";
+    var i = 0;
+    var lastKw = "";
+    while (i < code.length) {
+      var rest = code.slice(i);
+      var m;
+      if (comment && rest.indexOf(comment) === 0) {
+        out += hlSpan("c", rest);
+        break;
+      }
+      if (spec === "css") {
+        m = /^\/\*[\s\S]*?\*\//.exec(rest);
+        if (m) { out += hlSpan("c", m[0]); i += m[0].length; continue; }
+        if (rest.indexOf("/*") === 0) { out += hlSpan("c", rest); break; }
+      }
+      m = /^("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)/.exec(rest);
+      if (m) { out += hlSpan("s", m[0]); i += m[0].length; continue; }
+      if (/^["'`]/.test(rest)) { out += hlSpan("e", rest); break; }
+      m = /^\d+(?:\.\d+)?/.exec(rest);
+      if (m) { out += hlSpan("n", m[0]); i += m[0].length; continue; }
+      m = /^[A-Za-z_$][A-Za-z0-9_$]*/.exec(rest);
+      if (m) {
+        var word = m[0];
+        var lower = word.toLowerCase();
+        var after = code.slice(i + word.length);
+        var cls;
+        if (booleans.indexOf(lower) !== -1) cls = "b";
+        else if (keywords.indexOf(lower) !== -1) cls = "k";
+        else if (lastKw === "class" || lastKw === "interface" || lastKw === "type") cls = "t";
+        else if (lastKw === "def" || lastKw === "function") cls = "f";
+        else if (/^\s*\(/.test(after)) cls = "f";
+        else if (types.indexOf(lower) !== -1) cls = "t";
+        else cls = "v";
+        out += hlSpan(cls, word);
+        lastKw = cls === "k" ? lower : "";
+        i += word.length;
+        continue;
+      }
+      m = /^[+\-*\/%=<>!&|^~?:@]+/.exec(rest);
+      if (m) { out += hlSpan("o", m[0]); i += m[0].length; continue; }
+      out += hlEsc(code[i]);
+      i += 1;
+    }
+    return out;
+  }
+
+  function hlTag(tag) {
+    var parsed = /^(<\/?)([A-Za-z][\w:-]*)([\s\S]*?)(\/?>)$/.exec(tag);
+    if (!parsed) return hlSpan("t", tag);
+    var out = hlSpan("o", parsed[1]) + hlSpan("t", parsed[2]);
+    var rest = parsed[3];
+    var re = /([A-Za-z_:][-A-Za-z0-9_:.]*)|("[^"]*"|'[^']*')|(=)|(\s+)/g;
+    var last = 0;
+    var m;
+    while ((m = re.exec(rest))) {
+      if (m.index > last) out += hlEsc(rest.slice(last, m.index));
+      if (m[1]) out += hlSpan("f", m[1]);
+      else if (m[2]) out += hlSpan("s", m[2]);
+      else if (m[3]) out += hlSpan("o", m[3]);
+      else out += m[0];
+      last = re.lastIndex;
+    }
+    out += hlEsc(rest.slice(last));
+    return out + hlSpan("o", parsed[4]);
+  }
+
+  function hlMarkup(code) {
+    var re = /(<!--[\s\S]*?-->)|(<\/?[A-Za-z][^>]*?>)/g;
+    var out = "";
+    var last = 0;
+    var m;
+    while ((m = re.exec(code))) {
+      out += hlEsc(code.slice(last, m.index));
+      out += m[1] ? hlSpan("c", m[1]) : hlTag(m[2]);
+      last = re.lastIndex;
+    }
+    return out + hlEsc(code.slice(last));
+  }
+
+  function hlCss(code) {
+    var out = "";
+    var i = 0;
+    while (i < code.length) {
+      var rest = code.slice(i);
+      var m;
+      m = /^\/\*[\s\S]*?\*\//.exec(rest);
+      if (m) { out += hlSpan("c", m[0]); i += m[0].length; continue; }
+      if (rest.indexOf("/*") === 0) { out += hlSpan("c", rest); break; }
+      m = /^#[0-9a-fA-F]{3,8}\b/.exec(rest);
+      if (m) { out += hlSpan("n", m[0]); i += m[0].length; continue; }
+      m = /^("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/.exec(rest);
+      if (m) { out += hlSpan("s", m[0]); i += m[0].length; continue; }
+      m = /^\d+(?:\.\d+)?(?:px|em|rem|%|vh|vw|vmin|vmax|s|ms|deg|fr)?/.exec(rest);
+      if (m) { out += hlSpan("n", m[0]); i += m[0].length; continue; }
+      m = /^-?[A-Za-z][-A-Za-z0-9]*(?=\s*:)/.exec(rest);
+      if (m) { out += hlSpan("f", m[0]); i += m[0].length; continue; }
+      m = /^[.#]?[A-Za-z][-A-Za-z0-9_]*(?=[\s,{:.\[])/.exec(rest);
+      if (m) { out += hlSpan("t", m[0]); i += m[0].length; continue; }
+      m = /^[{}();:,]/.exec(rest);
+      if (m) { out += hlSpan("o", m[0]); i += 1; continue; }
+      out += hlEsc(code[i]);
+      i += 1;
+    }
+    return out;
+  }
+
+  function hlYaml(code) {
+    var hash = code.indexOf("#");
+    var body = hash >= 0 ? code.slice(0, hash) : code;
+    var comment = hash >= 0 ? code.slice(hash) : "";
+    var out = "";
+    var m = /^(\s*(?:-\s+)?)([^:\s][^:]*)(:)([\s\S]*)$/.exec(body);
+    if (m) out += hlEsc(m[1]) + hlSpan("f", m[2]) + hlSpan("o", m[3]) + hlGeneric(m[4], "yaml");
+    else out += hlGeneric(body, "yaml");
+    if (comment) out += hlSpan("c", comment);
+    return out;
+  }
+
+  function hlMarkdown(code) {
+    var heading = /^(\s*)(#{1,6}\s+.*)$/.exec(code);
+    if (heading) return hlEsc(heading[1]) + hlSpan("k", heading[2]);
+    var out = "";
+    var re = /(`[^`]*`)|(\*\*[^*]+\*\*)|(\[[^\]]*\]\([^)]*\))/g;
+    var last = 0;
+    var m;
+    while ((m = re.exec(code))) {
+      out += hlEsc(code.slice(last, m.index));
+      out += hlSpan(m[1] ? "s" : m[2] ? "v" : "f", m[0]);
+      last = re.lastIndex;
+    }
+    return out + hlEsc(code.slice(last));
+  }
+
+  function hlLine(code, lang) {
+    var key = HL_ALIAS[lang] || "";
+    if (key === "html") return hlMarkup(code);
+    if (key === "css") return hlCss(code);
+    if (key === "yaml") return hlYaml(code);
+    if (key === "md") return hlMarkdown(code);
+    return hlGeneric(code, key);
+  }
+
+  var fenceLang = null;
+  var fenceNo = 1;
+
+  function lineHtml(html, cls) {
+    var stick = nearBottom() && (renderOut === out || renderOut.parentNode === out);
+    var row = document.createElement("p");
+    row.className = "row " + (cls || "out");
+    row.innerHTML = html;
+    renderOut.appendChild(row);
+    if (stick) out.scrollTop = out.scrollHeight;
+    return row;
+  }
+
+  function renderDiff(text) {
+    var oldNo = 0;
+    var newNo = 0;
+    String(text).split("\n").forEach(function (ln) {
+      if (ln.indexOf("⟦diff⟧") === 0) { line(ln, "sys diff-head"); return; }
+      var m = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(ln);
+      if (m) { oldNo = +m[1]; newNo = +m[2]; line(ln, "sys diff-head"); return; }
+      if (ln.indexOf("---") === 0 || ln.indexOf("+++") === 0) { line(ln, "sys diff-head"); return; }
+      var sign = ln.charAt(0);
+      if (sign === "-") {
+        lineHtml('<span class="ln-no-old">' + oldNo + '</span><span class="ln-no-new"></span><span class="ln-code">' + hlEsc(ln) + '</span>', "diff-row diff-del");
+        oldNo++;
+      } else if (sign === "+") {
+        lineHtml('<span class="ln-no-old"></span><span class="ln-no-new">' + newNo + '</span><span class="ln-code">' + hlEsc(ln) + '</span>', "diff-row diff-add");
+        newNo++;
+      } else {
+        lineHtml('<span class="ln-no-old">' + oldNo + '</span><span class="ln-no-new">' + newNo + '</span><span class="ln-code">' + hlEsc(ln) + '</span>', "diff-row diff-ctx");
+        oldNo++;
+        newNo++;
+      }
+    });
+  }
+
+  function safeHttpUrl(raw) {
+    var value = String(raw || "").trim();
+    if (!/^https?:\/\/[^\s"'<>]+$/i.test(value)) return "";
+    try {
+      var parsed = new window.URL(value);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
+      if (!parsed.hostname) return "";
+      return parsed.href;
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function trimUrlEnd(url) {
+    var out = url;
+    while (out && /[.,;:!?]$/.test(out)) out = out.slice(0, -1);
+    if (out.endsWith(")") && out.split(")").length - 1 > out.split("(").length - 1) out = out.slice(0, -1);
+    return out;
+  }
+
+  function appendLink(container, href, label) {
+    var a = document.createElement("a");
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.className = "md-link";
+    a.textContent = label;
+    container.appendChild(a);
+  }
+
+  function appendImage(container, alt, url) {
+    var img = document.createElement("img");
+    img.className = "md-img";
+    img.alt = alt || "";
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    img.addEventListener("error", function () {
+      var span = document.createElement("span");
+      span.className = "md-img-fallback";
+      span.textContent = "🖼 " + (alt || url);
+      img.replaceWith(span);
+    });
+    img.src = url;
+    container.appendChild(img);
+  }
+
+  var INLINE_RE = /(`[^`]+`)|(!\[[^\]]*\]\([^)\s]+\))|(\[[^\]]+\]\([^)\s]+\))|(https?:\/\/[^\s<>"')]+)|(\*\*[^*]+\*\*)/g;
+
+  function inlineNodes(text, container) {
+    var pos = 0;
+    var m;
+    INLINE_RE.lastIndex = 0;
+    while ((m = INLINE_RE.exec(text)) !== null) {
+      if (m.index > pos) container.appendChild(document.createTextNode(text.slice(pos, m.index)));
+      var tok = m[0];
+      var endPos = m.index + tok.length;
+      if (m[1]) {
+        var code = document.createElement("code");
+        code.textContent = tok.slice(1, -1);
+        container.appendChild(code);
+      } else if (m[2]) {
+        var im = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(tok);
+        var imgUrl = im ? safeHttpUrl(im[2]) : "";
+        if (imgUrl) appendImage(container, im[1] || "", imgUrl);
+        else container.appendChild(document.createTextNode(tok));
+      } else if (m[3]) {
+        var lm = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(tok);
+        var href = lm ? safeHttpUrl(lm[2]) : "";
+        if (href) appendLink(container, href, lm[1]);
+        else container.appendChild(document.createTextNode(tok));
+      } else if (m[4]) {
+        var clean = trimUrlEnd(tok);
+        var href2 = safeHttpUrl(clean);
+        if (href2) {
+          appendLink(container, href2, clean);
+          endPos = m.index + clean.length;
+          INLINE_RE.lastIndex = endPos;
+        } else {
+          container.appendChild(document.createTextNode(tok));
+        }
+      } else if (m[5]) {
+        var strong = document.createElement("strong");
+        strong.textContent = tok.slice(2, -2);
+        container.appendChild(strong);
+      }
+      pos = endPos;
+      if (tok.length === 0) INLINE_RE.lastIndex++;
+    }
+    if (pos < text.length) container.appendChild(document.createTextNode(text.slice(pos)));
+  }
+
+  function splitPipe(lineText) {
+    var work = String(lineText).replace(/\\\|/g, "");
+    var parts = work.split("|");
+    if (parts.length && parts[0].trim() === "") parts.shift();
+    if (parts.length && parts[parts.length - 1].trim() === "") parts.pop();
+    return parts.map(function (c) { return c.trim().replace(//g, "|"); });
+  }
+
+  function isSepRow(lineText) {
+    if (!lineText || lineText.indexOf("-") < 0) return false;
+    var cells = splitPipe(lineText);
+    if (!cells.length) return false;
+    return cells.every(function (c) { return /^:?-{1,}:?$/.test(c); });
+  }
+
+  function renderRichLine(row, cls) {
+    if (!/[`*]|https?:\/\/|\[[^\]]+\]\(/.test(row)) {
+      line(row, cls);
+      return;
+    }
+    var el = line("", cls);
+    inlineNodes(row, el);
+  }
+
+  function renderTable(linesArr, start) {
+    var header = splitPipe(linesArr[start]);
+    var idx = start + 2;
+    var body = [];
+    while (idx < linesArr.length && linesArr[idx].trim() !== "" && linesArr[idx].indexOf("|") >= 0) {
+      body.push(splitPipe(linesArr[idx]));
+      idx++;
+    }
+    var wrap = document.createElement("div");
+    wrap.className = "row md-table-wrap";
+    var table = document.createElement("table");
+    table.className = "md-table";
+    var thead = document.createElement("thead");
+    var htr = document.createElement("tr");
+    header.forEach(function (cell) {
+      var th = document.createElement("th");
+      inlineNodes(cell, th);
+      htr.appendChild(th);
+    });
+    thead.appendChild(htr);
+    table.appendChild(thead);
+    if (body.length) {
+      var tbody = document.createElement("tbody");
+      body.forEach(function (cells) {
+        var tr = document.createElement("tr");
+        for (var c = 0; c < header.length; c++) {
+          var td = document.createElement("td");
+          inlineNodes(cells[c] || "", td);
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+    }
+    wrap.appendChild(table);
+    renderOut.appendChild(wrap);
+    return idx;
+  }
+
+  var TS_FMT = null;
+  function formatTs(ts) {
+    var v = Number(ts || 0);
+    if (!isFinite(v) || v <= 0) return "Waktu tidak tersedia";
+    try {
+      if (!TS_FMT) TS_FMT = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
+      var parts = {};
+      TS_FMT.formatToParts(new Date(v * 1000)).forEach(function (p) { parts[p.type] = p.value; });
+      if (!parts.day || !parts.month || !parts.year) return "Waktu tidak tersedia";
+      return String(parts.day).padStart(2, "0") + " " + parts.month + " " + parts.year + " · " + parts.hour + ":" + parts.minute + ":" + parts.second + " WIB";
+    } catch (e) {
+      return "Waktu tidak tersedia";
+    }
+  }
+
+  function makeTsRow(ts) {
+    var row = document.createElement("p");
+    row.className = "row ts-row";
+    var span = document.createElement("span");
+    span.className = "ts";
+    span.textContent = formatTs(ts);
+    row.appendChild(span);
+    return row;
+  }
+
+  function entryContainerFor(entry) {
+    var seq = Number(entry.seq || 0);
+    var canMerge = entry.role === "assistant" && grpContainer && grpRole === "assistant" && grpSeqTo && seq === grpSeqTo + 1 && grpContainer.parentNode;
+    if (canMerge) {
+      grpSeqTo = seq;
+      grpContainer.dataset.seqTo = String(seq);
+      return grpContainer;
+    }
+    var cont = document.createElement("div");
+    cont.className = "entry";
+    cont.dataset.role = entry.role || "";
+    cont.dataset.seqFrom = String(seq);
+    cont.dataset.seqTo = String(seq);
+    renderOut.appendChild(cont);
+    if (entry.role !== "system") cont.appendChild(makeTsRow(entry.ts));
+    grpContainer = cont;
+    grpSeqTo = seq;
+    grpRole = entry.role || null;
+    return cont;
+  }
+
+  function renderEntry(entry) {
+    var text = String((entry && entry.text) || "");
+    if (!text) return;
+    var isDiff = text.indexOf("⟦diff⟧") === 0;
+    if (!isDiff && /^>\s*(?:build|plan|general)\s*·/i.test(text.trim())) return;
+    if (text.indexOf("⟦permission⟧") === 0 || text.indexOf("⟦permission-resolved⟧") === 0) {
+      if (handlePermissionEntry(entry)) return;
+    }
+    if (entry.role === "user") {
+      if (pendingEchoes.length && text === pendingEchoes[0].text) {
+        var echo = pendingEchoes.shift();
+        if (echo.container && echo.container.isConnected) {
+          echo.container.dataset.seqFrom = String(Number(entry.seq || 0));
+          echo.container.dataset.seqTo = String(Number(entry.seq || 0));
+          grpContainer = echo.container;
+          grpSeqTo = Number(entry.seq || 0);
+          grpRole = "user";
+          echo.container.insertBefore(makeTsRow(entry.ts), echo.container.firstChild);
+        }
+        return;
+      }
+      var ucont = entryContainerFor(entry);
+      var savedUserTarget = renderOut;
+      renderOut = ucont;
+      line("$ " + text, "cmd");
+      renderOut = savedUserTarget;
+      return;
+    }
+    var cont = entryContainerFor(entry);
+    var savedTarget = renderOut;
+    renderOut = cont;
+    if (isDiff) { renderDiff(text); renderOut = savedTarget; return; }
+    var fallback = entry.role === "assistant" ? "out" : "sys";
+    var linesArr = text.split("\n");
+    for (var li = 0; li < linesArr.length; li++) {
+      var row = linesArr[li];
+      var trimmed = row.trim();
+      if (/^```/.test(trimmed)) {
+        fenceLang = fenceLang === null ? trimmed.slice(3).trim().toLowerCase() : null;
+        if (fenceLang !== null) fenceNo = 1;
+        line(row, "sys");
+        continue;
+      }
+      if (fenceLang !== null) {
+        var codeHtml = row ? hlLine(row, fenceLang) : "&nbsp;";
+        lineHtml('<span class="ln-no">' + fenceNo + '</span><span class="ln-code">' + codeHtml + '</span>', "out code-row");
+        fenceNo++;
+        continue;
+      }
+      if (row.indexOf("|") >= 0 && li + 1 < linesArr.length && isSepRow(linesArr[li + 1])) {
+        var headerCells = splitPipe(row);
+        var sepCells = splitPipe(linesArr[li + 1]);
+        if (headerCells.length && headerCells.length === sepCells.length) {
+          li = renderTable(linesArr, li) - 1;
+          continue;
+        }
+      }
+      if (row) {
+        renderRichLine(row, fallback);
+      } else {
+        lineHtml("&nbsp;", fallback);
+      }
+    }
+    renderOut = savedTarget;
+  }
+
+  function statusLabel(data) {
+    var status = String(data.status || "idle");
+    if (status === "running") return ["OLYP. CODE", "run"];
+    if (status === "done") return ["OLYP. CODE selesai", "good"];
+    if (status === "stopped") return ["OLYP. CODE dihentikan", ""];
+    if (status === "error") return ["OLYP. CODE gagal: " + String(data.error || ""), "bad"];
+    if (status === "all_free_exhausted") return ["Kuota sementara habis; menunggu pemulihan…", "bad"];
+    if (status === "interrupted") return ["OLYP. CODE terputus (server berhenti)", "bad"];
+    if (status === "timeout") return ["OLYP. CODE timeout — " + String(data.error || "melewati batas waktu pekerjaan"), "bad"];
+    return ["OLYP. CODE siap", ""];
+  }
+
+  function showMachineStatus() {}
+
+  function schedule(delay) {
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; poll(); }, delay || 600);
+  }
+
+  function poll() {
+    if (polling) return Promise.resolve();
+    polling = true;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var abortTimer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+    return api("/api/wp/history?id=" + encodeURIComponent(wpId) + "&since=" + cursorSeq, ctrl ? { signal: ctrl.signal } : undefined)
+      .then(function (data) {
+        errStreak = 0;
+        if (!filterBusy && typeof data.rule_filter === "boolean") setFilterUI(data.rule_filter);
+        if (data.folder) folder = String(data.folder);
+        var entries = data.entries || [];
+        entries.forEach(function (entry) {
+          if (entry.role === "user" && lastEntryRole !== null && !lastWasSep) {
+            separator();
+            lastWasSep = true;
+          }
+          renderEntry(entry);
+          lastWasSep = false;
+          lastEntryRole = entry.role;
+        });
+        if (!loadedOnce) {
+          loadedOnce = true;
+          oldestSeq = entries.length ? Number(entries[0].seq || data.oldest || 0) : Number(data.oldest || 0);
+        }
+        cursorSeq = Number(data.next || cursorSeq);
+        moreBefore = !!data.has_more_before;
+        if (loadMoreBtn) loadMoreBtn.hidden = !moreBefore;
+        var rowCount = out.querySelectorAll(".row").length;
+        while (rowCount > MAX_ROWS && nearBottom() && out.firstChild) {
+          var firstChild = out.firstChild;
+          rowCount -= firstChild.classList && firstChild.classList.contains("entry") ? firstChild.querySelectorAll(".row").length : 1;
+          out.removeChild(firstChild);
+          if (grpContainer === firstChild) { grpContainer = null; grpSeqTo = 0; grpRole = null; }
+        }
+        if (!data.running && Number(data.total || 0) > 0 && !lastWasSep) {
+          separator();
+          lastWasSep = true;
+        }
+        setBusy(data.running);
+        var think = document.getElementById("think");
+        if (think) {
+          think.hidden = !(data.running || data.reasoning_active);
+          var tl = document.getElementById("thinkLabel");
+          if (tl) tl.textContent = data.reasoning_active ? "berpikir… (model sedang menyusun, belum ada output)" : "bekerja…";
+        }
+        var info = statusLabel(data);
+        setStatus(info[0], info[1]);
+        showMachineStatus();
+        if (!data.caught_up) schedule(150);
+        else if (data.running) schedule(600);
+        else schedule(3000);
+      })
+      .catch(function (error) {
+        errStreak++;
+        setStatus("koneksi terputus — mencoba lagi… (" + error.message + ")", "bad");
+        schedule(Math.min(15000, 1000 * Math.pow(2, Math.min(errStreak, 4))));
+      })
+      .then(function () {
+        if (abortTimer) clearTimeout(abortTimer);
+        polling = false;
+      });
+  }
+
+  window.addEventListener("pageshow", function () {
+    if (timer) { clearTimeout(timer); timer = null; }
+    poll();
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      if (timer) { clearTimeout(timer); timer = null; }
+    } else {
+      poll();
+    }
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var text = input.value.trim();
+    if (!text || posting) return;
+    posting = true;
+    var doRun = function (storeNames) {
+      post("/api/wp/run", { id: wpId, prompt: text, attachments: storeNames })
+        .then(function () {
+          var stickEcho = nearBottom();
+          var echoCont = document.createElement("div");
+          echoCont.className = "entry";
+          echoCont.dataset.role = "user";
+          echoCont.dataset.seqFrom = "0";
+          echoCont.dataset.seqTo = "0";
+          out.appendChild(echoCont);
+          renderOut = echoCont;
+          line("$ " + text, "cmd");
+          renderOut = out;
+          if (stickEcho) out.scrollTop = out.scrollHeight;
+          pendingEchoes.push({ text: text, container: echoCont });
+          input.value = "";
+          autoGrow();
+          clearDraft();
+          clearChips();
+          setStatus("OLYP. CODE antrean", "run");
+          fetchQueue();
+          if (timer) { clearTimeout(timer); timer = null; }
+          poll();
+        })
+        .catch(function (error) {
+          line("✗ " + error.message, "err");
+          setStatus(error.message, "bad");
+        })
+        .then(function () { posting = false; });
+    };
+    if (attachChips.length) {
+      uploadPendingChips().then(function (storeNames) {
+        doRun(storeNames.filter(Boolean));
+      }).catch(function (error) {
+        line("✗ " + error.message, "err");
+        setStatus(error.message, "bad");
+        posting = false;
+      });
+    } else {
+      doRun([]);
+    }
+  });
+
+  input.addEventListener("input", autoGrow);
+  input.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      form.dispatchEvent(new Event("submit", { cancelable: true }));
+    }
+  });
+
+  document.getElementById("stopBtn").addEventListener("click", function () {
+    post("/api/wp/stop", { id: wpId })
+      .then(function (result) {
+        setStatus(result.running ? "menghentikan…" : "tidak ada pekerjaan aktif", "");
+        schedule();
+      })
+      .catch(function (error) { setStatus(error.message, "bad"); })
+      .then(function () { polling = false; });
+  });
+
+  if (filterBtn) filterBtn.addEventListener("click", function () {
+    if (filterBusy) return;
+    filterBusy = true;
+    filterBtn.disabled = true;
+    post("/api/wp/rule-filter", { id: wpId, enabled: !ruleFilterOn })
+      .then(function (result) {
+        setFilterUI(!!result.rule_filter);
+        setStatus(result.rule_filter ? "saringan 30 aturan aktif" : "saringan 30 aturan mati", "");
+      })
+      .catch(function (error) { setStatus(error.message, "bad"); })
+      .then(function () {
+        filterBusy = false;
+        filterBtn.disabled = false;
+      });
+  });
+
+  document.getElementById("cleanBtn").addEventListener("click", function () {
+    out.textContent = "";
+    setStatus("tampilan dibersihkan; riwayat tersimpan", "");
+  });
+
+  document.getElementById("delBtn").addEventListener("click", function () {
+    if (!window.confirm("Hapus session OLYPHANTS CODE untuk WP ini?\n\nRiwayat session dihapus. Folder proyek, source code, dan hasil coding TIDAK dihapus.")) {
+      setStatus("penghapusan session dibatalkan", "");
+      return;
+    }
+    post("/api/wp/session/delete", { id: wpId, confirm: true })
+      .then(function (result) {
+        out.textContent = "";
+        cursorSeq = 0;
+        oldestSeq = 0;
+        grpContainer = null;
+        grpSeqTo = 0;
+        grpRole = null;
+        loadedOnce = false;
+        moreBefore = false;
+        if (loadMoreBtn) loadMoreBtn.hidden = true;
+        setStatus("session dihapus" + (result.session_deleted ? "" : " (tidak ada session tersimpan)"), "good");
+        return poll();
+      })
+      .catch(function (error) { setStatus(error.message, "bad"); })
+      .then(function () { polling = false; });
+  });
+
+  document.getElementById("dlBtn").addEventListener("click", function () {
+    var a = document.createElement("a");
+    a.href = "/wpdl/" + encodeURIComponent(wpId) + "/index.html";
+    a.download = "";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setStatus("mengunduh index.html…", "");
+  });
+
+  document.getElementById("newSessionBtn").addEventListener("click", function () {
+    if (!window.confirm("Mulai sesi baru untuk WP ini?\n\nServer akan menyimpan ringkasan serah terima ke CATATAN.md di folder WP (prompt pertama, file yang sudah ada, status terakhir), lalu menghapus sesi lama. File hasil TIDAK dihapus.")) {
+      setStatus("sesi baru dibatalkan", "");
+      return;
+    }
+    post("/api/wp/session/new", { id: wpId })
+      .then(function () {
+        out.textContent = "";
+        cursorSeq = 0;
+        oldestSeq = 0;
+        grpContainer = null;
+        grpSeqTo = 0;
+        grpRole = null;
+        loadedOnce = false;
+        moreBefore = false;
+        if (loadMoreBtn) loadMoreBtn.hidden = true;
+        setStatus("sesi baru bersih — ringkasan tersimpan di CATATAN.md; kirim prompt untuk melanjutkan", "good");
+        separator();
+        appendSys("[sesi baru — baca CATATAN.md di folder WP untuk konteks sebelumnya]");
+        return poll();
+      })
+      .catch(function (error) { setStatus(error.message, "bad"); })
+      .then(function () { polling = false; });
+  });
+
+  var confirmBox = document.getElementById("confirmBox");
+  var confirmQ = document.getElementById("confirmQ");
+  var confirmOpts = document.getElementById("confirmOpts");
+  var confirmShownId = null;
+  var confirmBusy = false;
+
+  function hideConfirm() {
+    confirmShownId = null;
+    if (confirmBox) confirmBox.hidden = true;
+  }
+
+  function showConfirm(c) {
+    if (!confirmBox || !c || !c.id) return;
+    if (confirmShownId !== c.id) {
+      confirmShownId = c.id;
+      confirmQ.textContent = String(c.question || "Konfirmasi diperlukan");
+      confirmOpts.textContent = "";
+      (c.options || []).forEach(function (label, idx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "confirm-opt";
+        btn.textContent = String(label);
+        btn.addEventListener("click", function () {
+          if (confirmBusy) return;
+          confirmBusy = true;
+          post("/api/confirm/answer", { id: c.id, choice_index: idx })
+            .then(function () {
+              line("■ Konfirmasi terkirim: " + String(label), "sys");
+              hideConfirm();
+            })
+            .catch(function (error) { setStatus(error.message, "bad"); })
+            .then(function () { confirmBusy = false; });
+        });
+        confirmOpts.appendChild(btn);
+      });
+    }
+    confirmBox.hidden = false;
+  }
+
+  function pollConfirm() {
+    api("/api/confirm/pending")
+      .then(function (d) {
+        var c = (d && d.confirmation) || {};
+        if (c.status === "pending" && c.id) showConfirm(c);
+        else hideConfirm();
+      })
+      .catch(function () {});
+  }
+
+  pollConfirm();
+  setInterval(pollConfirm, 2000);
+
+  var queueBox = document.getElementById("queueBox");
+  var queueList = document.getElementById("queueList");
+  var QLABEL = { waiting: "Menunggu", running: "Sedang berjalan", done: "Selesai", failed: "Gagal", cancelled: "Dibatalkan" };
+
+  function renderQueue(items) {
+    if (!queueBox || !queueList) return;
+    queueList.textContent = "";
+    if (!items || !items.length) {
+      queueBox.hidden = true;
+      return;
+    }
+    queueBox.hidden = false;
+    items.forEach(function (entry) {
+      var row = document.createElement("div");
+      row.className = "queue-item";
+      var st = document.createElement("span");
+      st.className = "q-status q-" + entry.status;
+      st.textContent = QLABEL[entry.status] || entry.status;
+      var tx = document.createElement("span");
+      tx.className = "q-text";
+      tx.textContent = String(entry.prompt || "");
+      row.appendChild(st);
+      row.appendChild(tx);
+      var qts = document.createElement("span");
+      qts.className = "q-ts";
+      qts.textContent = formatTs(entry.uts || entry.ts);
+      row.appendChild(qts);
+      if (entry.status === "waiting") {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-cancel";
+        btn.textContent = "✕ Batal";
+        btn.addEventListener("click", function () {
+          btn.disabled = true;
+          post("/api/wp/queue/cancel", { id: wpId, queue_id: entry.qid })
+            .then(function () { fetchQueue(); })
+            .catch(function (error) {
+              setStatus(error.message, "bad");
+              btn.disabled = false;
+            });
+        });
+        row.appendChild(btn);
+      }
+      queueList.appendChild(row);
+    });
+  }
+
+  function fetchQueue() {
+    return api("/api/wp/queue?id=" + encodeURIComponent(wpId))
+      .then(function (d) {
+        renderQueue(d.queue || []);
+        return d;
+      })
+      .catch(function () { return null; });
+  }
+
+  fetchQueue();
+  setInterval(fetchQueue, 3000);
+
+  var attachBar = document.getElementById("attachBar");
+  var attachBtn = document.getElementById("attachBtn");
+  var attachInput = document.getElementById("attachInput");
+  var draftHint = document.getElementById("draftHint");
+  var attachChips = [];
+  var ATTACH_EXTS = {".png": 1, ".jpg": 1, ".jpeg": 1, ".gif": 1, ".webp": 1, ".txt": 1, ".md": 1, ".pdf": 1, ".json": 1, ".csv": 1, ".log": 1, ".py": 1, ".js": 1, ".ts": 1, ".tsx": 1, ".jsx": 1, ".html": 1, ".htm": 1, ".css": 1, ".xml": 1, ".yml": 1, ".yaml": 1, ".svg": 1};
+  var ATTACH_IMAGE_EXTS = {".png": 1, ".jpg": 1, ".jpeg": 1, ".gif": 1, ".webp": 1};
+  var ATTACH_MAX_FILE = 10 * 1024 * 1024;
+  var ATTACH_MAX_TOTAL = 25 * 1024 * 1024;
+  var ATTACH_MAX_COUNT = 5;
+
+  function fmtSize(n) {
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+    return (n / 1024 / 1024).toFixed(1) + " MB";
+  }
+
+  function fileExt(name) {
+    var i = String(name || "").lastIndexOf(".");
+    return i >= 0 ? String(name).slice(i).toLowerCase() : "";
+  }
+
+  function renderChips() {
+    if (!attachBar) return;
+    attachBar.textContent = "";
+    attachBar.hidden = !attachChips.length;
+    attachChips.forEach(function (chip) {
+      var el = document.createElement("span");
+      el.className = "attach-chip";
+      if (chip.url) {
+        var im = document.createElement("img");
+        im.src = chip.url;
+        im.alt = "";
+        el.appendChild(im);
+      } else {
+        var ic = document.createElement("span");
+        ic.textContent = "📄";
+        el.appendChild(ic);
+      }
+      var nm = document.createElement("span");
+      nm.className = "a-name";
+      nm.textContent = chip.file.name;
+      el.appendChild(nm);
+      var sz = document.createElement("span");
+      sz.className = "a-size";
+      sz.textContent = fmtSize(chip.file.size);
+      el.appendChild(sz);
+      var x = document.createElement("button");
+      x.type = "button";
+      x.className = "attach-x";
+      x.textContent = "✕";
+      x.setAttribute("aria-label", "Hapus lampiran " + chip.file.name);
+      x.addEventListener("click", function () { removeChip(chip); });
+      el.appendChild(x);
+      attachBar.appendChild(el);
+    });
+  }
+
+  function removeChip(chip) {
+    var i = attachChips.indexOf(chip);
+    if (i >= 0) attachChips.splice(i, 1);
+    if (chip.url) { try { URL.revokeObjectURL(chip.url); } catch (e) {} }
+    renderChips();
+  }
+
+  function clearChips() {
+    attachChips.forEach(function (chip) {
+      if (chip.url) { try { URL.revokeObjectURL(chip.url); } catch (e) {} }
+    });
+    attachChips = [];
+    renderChips();
+  }
+
+  function addAttachmentFiles(list) {
+    var rejected = [];
+    var total = attachChips.reduce(function (acc, c) { return acc + c.file.size; }, 0);
+    Array.prototype.forEach.call(list || [], function (file) {
+      var ext = fileExt(file.name);
+      if (!ATTACH_EXTS[ext]) { rejected.push(file.name + " (format tidak didukung)"); return; }
+      if (file.size > ATTACH_MAX_FILE) { rejected.push(file.name + " (maks 10 MB)"); return; }
+      if (attachChips.length >= ATTACH_MAX_COUNT) { rejected.push(file.name + " (maks 5 file)"); return; }
+      if (total + file.size > ATTACH_MAX_TOTAL) { rejected.push(file.name + " (total maks 25 MB)"); return; }
+      total += file.size;
+      attachChips.push({ file: file, url: ATTACH_IMAGE_EXTS[ext] && URL.createObjectURL ? URL.createObjectURL(file) : null, uploadId: null });
+    });
+    if (rejected.length) setStatus("Lampiran ditolak: " + rejected.join("; "), "bad");
+    renderChips();
+  }
+
+  if (attachBtn && attachInput) {
+    attachBtn.addEventListener("click", function () { attachInput.click(); });
+    attachInput.addEventListener("change", function () {
+      addAttachmentFiles(attachInput.files);
+      attachInput.value = "";
+    });
+  }
+
+  input.addEventListener("paste", function (event) {
+    var files = event.clipboardData && event.clipboardData.files;
+    if (files && files.length) {
+      event.preventDefault();
+      addAttachmentFiles(files);
+      return;
+    }
+    var text = event.clipboardData ? event.clipboardData.getData("text/plain") : "";
+    if (text && (text.length > 1500 || text.split("\n").length > 10)) {
+      event.preventDefault();
+      var stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
+      var name = "tempelan-" + stamp + ".txt";
+      addAttachmentFiles([new File([text], name, { type: "text/plain;charset=utf-8" })]);
+      var marker = "[lampiran: " + name + "]";
+      var start = input.selectionStart || 0, end = input.selectionEnd || 0;
+      input.value = input.value.slice(0, start) + marker + input.value.slice(end);
+      input.selectionStart = input.selectionEnd = start + marker.length;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
+
+  function readFileB64(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var result = String(reader.result || "");
+        var comma = result.indexOf(",");
+        resolve(comma >= 0 ? result.slice(comma + 1) : result);
+      };
+      reader.onerror = function () { reject(new Error("Gagal membaca " + file.name)); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function uploadPendingChips() {
+    var pending = attachChips.filter(function (c) { return !c.uploadId; });
+    if (!pending.length) {
+      return Promise.resolve(attachChips.map(function (c) { return c.uploadId; }));
+    }
+    var parts = [];
+    function next(i) {
+      if (i >= pending.length) {
+        return post("/api/wp/attach", { id: wpId, files: parts }).then(function (resp) {
+          (resp.files || []).forEach(function (f, idx) {
+            if (pending[idx]) pending[idx].uploadId = f.store_name;
+          });
+          return attachChips.map(function (c) { return c.uploadId; });
+        });
+      }
+      return readFileB64(pending[i].file).then(function (b64) {
+        parts.push({ name: pending[i].file.name, data_b64: b64 });
+        return next(i + 1);
+      });
+    }
+    return next(0);
+  }
+
+  var DRAFT_KEY = "olyterm-draft:" + wpId;
+  var draftTimer = null;
+  function showDraftHint(text) {
+    if (!draftHint) return;
+    draftHint.textContent = text;
+    draftHint.hidden = false;
+  }
+  function hideDraftHint() {
+    if (draftHint) draftHint.hidden = true;
+  }
+  function saveDraft() {
+    try {
+      if (input.value) {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ text: input.value, ts: Date.now() }));
+        showDraftHint("Draft tersimpan");
+      } else {
+        localStorage.removeItem(DRAFT_KEY);
+        hideDraftHint();
+      }
+    } catch (e) {}
+  }
+  function clearDraft() {
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    hideDraftHint();
+  }
+  input.addEventListener("input", function () {
+    if (draftTimer) clearTimeout(draftTimer);
+    draftTimer = setTimeout(saveDraft, 300);
+  });
+
+  function loadOlder() {
+    if (loadingOlder) return;
+    var firstEntry = out.querySelector(".entry");
+    var anchorSeq = firstEntry ? Number(firstEntry.dataset.seqFrom || 0) : oldestSeq;
+    if (!anchorSeq) return;
+    loadingOlder = true;
+    if (loadMoreBtn) loadMoreBtn.disabled = true;
+    api("/api/wp/history?id=" + encodeURIComponent(wpId) + "&before=" + anchorSeq + "&limit=100")
+      .then(function (data) {
+        var entries = data.entries || [];
+        if (entries.length) {
+          var frag = document.createDocumentFragment();
+          var savedFence = fenceLang;
+          var savedFenceNo = fenceNo;
+          var savedTarget = renderOut;
+          var savedGrpContainer = grpContainer;
+          var savedGrpSeqTo = grpSeqTo;
+          var savedGrpRole = grpRole;
+          fenceLang = null;
+          fenceNo = 1;
+          grpContainer = null;
+          grpSeqTo = 0;
+          grpRole = null;
+          renderOut = frag;
+          entries.forEach(function (entry) {
+            renderEntry(entry);
+          });
+          fenceLang = savedFence;
+          fenceNo = savedFenceNo;
+          grpContainer = savedGrpContainer;
+          grpSeqTo = savedGrpSeqTo;
+          grpRole = savedGrpRole;
+          renderOut = savedTarget;
+          var fragLast = frag.lastElementChild;
+          var domFirst = out.querySelector(".entry");
+          if (fragLast && domFirst && fragLast.dataset.role === "assistant" && domFirst.dataset.role === "assistant" && Number(fragLast.dataset.seqTo || 0) + 1 === Number(domFirst.dataset.seqFrom || 0)) {
+            var refNode = domFirst.children[1] || null;
+            while (fragLast.children.length > 1) {
+              domFirst.insertBefore(fragLast.children[1], refNode);
+            }
+            domFirst.dataset.seqFrom = fragLast.dataset.seqFrom;
+            frag.removeChild(fragLast);
+          }
+          var h = out.scrollHeight;
+          out.insertBefore(frag, out.firstChild);
+          out.scrollTop += out.scrollHeight - h;
+          oldestSeq = Number(entries[0].seq || oldestSeq);
+        }
+        moreBefore = !!data.has_more_before;
+        if (loadMoreBtn) loadMoreBtn.hidden = !moreBefore;
+      })
+      .catch(function (error) { setStatus(error.message, "bad"); })
+      .then(function () {
+        loadingOlder = false;
+        if (loadMoreBtn) loadMoreBtn.disabled = false;
+      });
+  }
+
+  if (loadMoreBtn) loadMoreBtn.addEventListener("click", loadOlder);
+
+  try {
+    var savedDraft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+    if (savedDraft && savedDraft.text) {
+      input.value = String(savedDraft.text);
+      autoGrow();
+      showDraftHint("Draft dipulihkan");
+    }
+  } catch (e) {}
+
+  line("OLYPHANTS CODE", "sys");
+  poll();
+  showMachineStatus();
+  // Tanpa auto-focus awal: keyboard hanya muncul saat kolom ketik diketuk langsung.
+})();
+</script>
+</body>
+</html>

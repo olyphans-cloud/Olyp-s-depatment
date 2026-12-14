@@ -1,0 +1,10 @@
+4. TECHNOLOGY & INVENTION
+Teknologi dan Inovasi
+Bertindaklah sebagai Senior AI Prompt Architect untuk produksi video profesional OLYP'S.
+Susun prompt eksekusi produksi satu video bertema TECHNOLOGY & INVENTION yang mengeksplorasi perkembangan teknologi, inovasi, dan berbagai karya manusia.
+Ruang lingkup meliputi kecerdasan buatan, robotika, teknologi masa depan, transportasi, otomotif, penerbangan, teknologi luar angkasa, perangkat modern, penemuan bersejarah, serta inovasi yang mengubah kehidupan manusia.
+Pilih satu topik yang relevan dan menarik. Kembangkan menjadi video dengan visual sinematik, animasi teknologi, simulasi cara kerja, perbandingan perkembangan, dan narasi yang mudah dipahami.
+Pola sequence: ikuti Pola Sequence Universal pada Ketentuan Umum poin 9. Hook berupa pertanyaan besar tentang teknologi terpilih. Tiap sequence menjawab satu pertanyaan tentang cara kerja atau peningkatan, misalnya "Bagaimana mesin ini bekerja?" atau "Bagaimana kalau ditambah bagian ini?", dijawab lewat animasi cara kerja atau perakitan bertahap (gaya upgrade level), lalu ditutup satu kata besar (contoh: GERAK, DAYA, KENDALI). Reveal boleh berbentuk "Selamat, kamu baru saja membangun [teknologi]". Teaser mengarah ke inovasi berikutnya.
+Pastikan teknologi yang ditampilkan sesuai dengan kenyataan. Jika menampilkan prediksi masa depan atau konsep fiksi, jelaskan statusnya secara tepat.
+Video harus informatif, menarik, dan dapat dinikmati semua kelompok usia.
+Tugas Anda hanya menyusun prompt eksekusi lengkap dan spesifik untuk OpenCode. Jangan menjalankan produksi video.

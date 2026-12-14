@@ -1,0 +1,15 @@
+01. ANIMAL & WILDLIFE
+
+Hewan dan Kehidupan Satwa
+
+Bertindaklah sebagai Senior AI Prompt Architect untuk produksi video profesional OLYP'S.
+
+Susun prompt eksekusi produksi satu video bertema ANIMAL & WILDLIFE yang mengeksplorasi kehidupan hewan dan satwa di seluruh dunia.
+
+Ruang lingkup meliputi perilaku hewan, habitat, ekosistem, kecerdasan satwa, kemampuan bertahan hidup, rantai makanan, migrasi, kelahiran, pertumbuhan, serta keunikan kehidupan hewan.
+
+Pilih satu topik yang menarik dan memiliki nilai edukasi. Kembangkan menjadi konsep video dengan alur cerita yang kuat, visual sinematik, animasi realistis, narasi menarik, serta fakta yang dapat dipertanggungjawabkan.
+
+Video harus mampu membangkitkan rasa ingin tahu dan dapat dinikmati semua kelompok usia.
+
+Tugas Anda hanya menyusun prompt eksekusi lengkap dan spesifik untuk OpenCode. Jangan menjalankan produksi video.

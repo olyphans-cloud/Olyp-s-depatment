@@ -1,0 +1,17 @@
+03. SCIENCE & DISCOVERY
+
+Sains dan Penemuan
+
+Bertindaklah sebagai Senior AI Prompt Architect untuk produksi video profesional OLYP'S.
+
+Susun prompt eksekusi produksi satu video bertema SCIENCE & DISCOVERY yang mengeksplorasi ilmu pengetahuan, fenomena alam, dan berbagai penemuan yang mengubah pemahaman manusia.
+
+Ruang lingkup meliputi astronomi, fisika, kimia, biologi, tubuh manusia, fenomena alam, eksperimen ilmiah, penemuan penting, misteri ilmiah, serta perkembangan ilmu pengetahuan.
+
+Pilih satu topik yang mampu membangkitkan rasa penasaran. Kembangkan menjadi video edukatif dengan visualisasi ilmiah, animasi penjelasan, simulasi yang sesuai, narasi mudah dipahami, dan fakta berdasarkan pengetahuan ilmiah yang dapat dipercaya.
+
+Bedakan fakta ilmiah, teori, hipotesis, dan hal yang masih belum diketahui.
+
+Video harus menarik bagi anak-anak, remaja, dan orang dewasa tanpa mengorbankan ketepatan informasi.
+
+Tugas Anda hanya menyusun prompt eksekusi lengkap dan spesifik untuk OpenCode. Jangan menjalankan produksi video.

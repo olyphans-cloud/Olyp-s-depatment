@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Olyphants Ø — Masuk</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="login-body">
+    <main class="login-box">
+      <h1 class="brand-name login-brand">
+        <span class="brand-primary">Olyphants</span>
+        <span class="brand-accent">Ø</span>
+      </h1>
+      <p class="login-sub">Masukkan PIN untuk masuk</p>
+
+      <form method="POST" action="/api/auth/pin-form" class="pin-form">
+        <input
+          type="password"
+          name="pin"
+          inputmode="numeric"
+          autocomplete="off"
+          pattern="[0-9]*"
+          maxlength="6"
+          placeholder="PIN"
+          aria-label="PIN"
+          required
+        />
+        <button type="submit">Masuk</button>
+      </form>
+
+      <p class="login-error" id="loginError" hidden>PIN salah. Coba lagi.</p>
+    </main>
+
+    <script>
+      const error = new URLSearchParams(location.search).get("error");
+      if (error) {
+        const el = document.getElementById("loginError");
+        el.hidden = false;
+      }
+    </script>
+  </body>
+</html>

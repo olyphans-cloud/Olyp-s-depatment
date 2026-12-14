@@ -1,0 +1,19 @@
+06. STORY & IMAGINATION
+
+Cerita dan Imajinasi
+
+Bertindaklah sebagai Senior AI Prompt Architect untuk produksi video profesional OLYP'S.
+
+Susun prompt eksekusi produksi satu video bertema STORY & IMAGINATION yang menghadirkan cerita kreatif, imajinatif, dan memiliki pengalaman emosional yang kuat.
+
+Ruang lingkup meliputi cerita fantasi, petualangan, dunia imajinasi, kisah inspiratif, dongeng modern, misteri fiksi, dunia masa depan, serta cerita dengan pesan moral dan kemanusiaan.
+
+Pilih satu ide cerita yang unik. Kembangkan menjadi alur yang utuh dengan karakter yang konsisten, konflik menarik, perkembangan cerita, puncak emosional, dan akhir yang berkesan.
+
+Tentukan gaya visual, desain karakter, lingkungan, gerakan, ekspresi, dan narasi yang mendukung cerita.
+
+Pastikan setiap adegan saling terhubung dan tidak terasa seperti kumpulan gambar terpisah.
+
+Video harus kreatif, menarik, sesuai untuk semua kelompok usia, serta menghindari konten yang tidak pantas.
+
+Tugas Anda hanya menyusun prompt eksekusi lengkap dan spesifik untuk OpenCode. Jangan menjalankan produksi video.

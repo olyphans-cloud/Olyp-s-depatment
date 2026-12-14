@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Olyphants Office 3D</title>
+<style>
+:root{--bg:#ece7f6;--pn:rgba(255,255,255,.92);--ink:#241b3a;--mu:#6d6486;--ln:#ddd6ec;--ac:#6c3fd1;color-scheme:light;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150f25;--pn:rgba(29,23,49,.92);--ink:#ece8f7;--mu:#9d93b8;--ln:#2e2547;--ac:#a98bff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150f25;--pn:rgba(29,23,49,.92);--ink:#ece8f7;--mu:#9d93b8;--ln:#2e2547;--ac:#a98bff;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ui{position:fixed;left:0;right:0;bottom:0;z-index:2;padding:0 8px calc(env(safe-area-inset-bottom,0px) + 8px);pointer-events:none}
+.ui .atas,#lb,[data-v="tek"]{display:none}
+.ui .nav{flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ui .nav .btn{flex:0 0 auto;min-height:40px}
+.topbar{position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:3;display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);text-decoration:none;pointer-events:auto;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.topbar:hover,.topbar:focus-visible{border-color:var(--ac);outline:none}
+.topbar-brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1rem}
+.topbar-icon{width:1.15em;height:1.15em;flex:none;color:var(--ac);filter:drop-shadow(0 0 8px rgba(108,63,209,.55));animation:kantor-glow 2.4s ease-in-out infinite}
+.topbar-title{background:linear-gradient(100deg,#22d3ee 0%,#e0f2fe 20%,#a78bfa 45%,#f0abfc 70%,#22d3ee 100%);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kantor-shine 3.5s linear infinite}
+@keyframes kantor-shine{to{background-position:250% center}}
+@keyframes kantor-glow{0%,100%{filter:drop-shadow(0 0 4px rgba(56,189,248,.4));transform:scale(1)}50%{filter:drop-shadow(0 0 12px rgba(167,139,250,.85));transform:scale(1.08)}}
+#note{position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:2;font-size:.72rem;color:var(--mu);background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:3px 8px;pointer-events:none}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.ob{pointer-events:auto;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:6px 11px;font-size:.82rem;color:var(--mu);min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{pointer-events:auto;font:inherit;font-size:.82rem;border:0;border-radius:9px;padding:6px 12px;background:var(--ac);color:var(--bg);cursor:pointer}
+.btn.v{background:var(--pn);color:var(--ink);border:1px solid var(--ln)}
+.btn:focus-visible{outline:3px solid #f5c542;outline-offset:2px}
+.hint{position:fixed;left:0;right:0;bottom:0;z-index:2;text-align:center;font-size:.75rem;color:var(--mu);padding:0 10px calc(env(safe-area-inset-bottom,0px) + 8px);pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="topbar"><span class="topbar-brand"><svg class="topbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M5 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"></path><path d="M16 8h3v13"></path><path d="M8 7h3"></path><path d="M8 11h3"></path><path d="M8 15h3"></path><path d="M11 21v-4h2v4"></path></svg><span class="topbar-title">Olyphants Office</span></span></div>
+<div id="note">Animasi suasana · data tugas belum tersambung</div>
+<div class="ui"><div class="row atas"><div class="ob" id="ob" hidden></div><div class="ob" id="jam" style="flex:0 0 auto;margin-left:auto">07:30</div><button class="btn" id="tg" type="button">Jeda</button></div>
+<div class="row nav"><button class="btn v" data-v="all" type="button">Semua</button><button class="btn v" data-v="lobi" type="button">Lobi</button><button class="btn v" data-v="ceo" type="button">CEO</button><button class="btn v" data-v="och" type="button">Divisi OCH</button><button class="btn v" data-v="wp" type="button">Work Space</button><button class="btn v" data-v="rapat" type="button">Rapat</button><button class="btn v" data-v="kantin" type="button">Kantin</button><button class="btn v" data-v="jalan" type="button">Jalan</button><button class="btn v" data-v="gunung" type="button">Gunung</button><button class="btn v" data-v="tek" type="button">Kantor Tech</button><button class="btn" id="lb" type="button">Label: ada</button></div></div>
+<div id="info" hidden style="position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 60px);z-index:3;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:.85rem;white-space:pre-line;pointer-events:none"></div>
+
+<script src="/three.min.js"></script>
+<script src="/kantor/office.js"></script>
+</body>
+</html>

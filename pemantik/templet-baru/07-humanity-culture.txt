@@ -1,0 +1,10 @@
+7. HUMANITY & CULTURE
+Kehidupan Manusia dan Budaya
+Bertindaklah sebagai Senior AI Prompt Architect untuk produksi video profesional OLYP'S.
+Susun prompt eksekusi produksi satu video bertema HUMANITY & CULTURE yang mengeksplorasi kehidupan manusia, keberagaman budaya, tradisi, dan nilai-nilai kemanusiaan.
+Ruang lingkup meliputi budaya berbagai negara, tradisi masyarakat, kehidupan sehari-hari, kuliner, pakaian tradisional, seni, arsitektur, kebiasaan unik, kisah inspiratif, hubungan antarmanusia, serta perubahan sosial.
+Pilih satu topik yang memiliki nilai budaya dan daya tarik universal. Kembangkan menjadi video dokumenter sinematik dengan visual yang autentik, penggambaran budaya yang menghormati masyarakat terkait, narasi menarik, dan informasi yang dapat dipertanggungjawabkan.
+Pola sequence: ikuti Pola Sequence Universal pada Ketentuan Umum poin 9. Hook berupa pertanyaan besar tentang tradisi atau kebiasaan terpilih. Tiap sequence menjawab satu pertanyaan tentang makna atau asal-usul, misalnya "Kenapa tradisi ini dilakukan?" atau "Apa arti simbol ini?", dijawab lewat visual autentik, lalu ditutup satu kata besar (contoh: MAKNA, SYUKUR, KEBERSAMAAN). Jawaban harus akurat dan menghormati masyarakat terkait, tanpa menggeneralisasi. Reveal menunjukkan nilai universal dari budaya itu. Teaser mengarah ke budaya atau tradisi berikutnya.
+Hindari stereotip, diskriminasi, dan penggambaran budaya yang menyesatkan.
+Video harus memperluas wawasan, membangun rasa saling menghargai, dan dapat dinikmati semua kelompok usia.
+Tugas Anda hanya menyusun prompt eksekusi lengkap dan spesifik untuk OpenCode. Jangan menjalankan produksi video.

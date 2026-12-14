@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="title desc">
+  <title id="title">AXIOM — Mint Geometry 02</title>
+  <desc id="desc">Minimalist futuristic composition built from precise hexagonal geometry, orbital rings, signal bars and restrained black, white and mint typography.</desc>
+
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="78%">
+      <stop offset="0" stop-color="#101d18"/>
+      <stop offset="0.52" stop-color="#09110e"/>
+      <stop offset="1" stop-color="#040706"/>
+    </radialGradient>
+
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7CFFD2" stop-opacity="0.22"/>
+      <stop offset="0.46" stop-color="#7CFFD2" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#7CFFD2" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#13221d" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#0a1210" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#050908" stop-opacity="0.98"/>
+    </linearGradient>
+
+    <linearGradient id="mintLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B8FFE6" stop-opacity="0.2"/>
+      <stop offset="0.5" stop-color="#7CFFD2" stop-opacity="1"/>
+      <stop offset="1" stop-color="#2E9C7B" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <linearGradient id="whiteLine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4FBF8" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#A9BCB6" stop-opacity="0.18"/>
+    </linearGradient>
+
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#F4FBF8" stroke-opacity="0.045" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1" fill="#7CFFD2" fill-opacity="0.13"/>
+    </pattern>
+
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="frame">
+      <rect width="1200" height="800"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="800" fill="url(#bg)"/>
+    <rect width="1200" height="800" fill="url(#grid)"/>
+    <circle cx="600" cy="392" r="390" fill="url(#halo)"/>
+
+    <g fill="#0D1714" opacity="0.5">
+      <path d="M0 646 L332 314 L424 406 L92 800 H0 Z"/>
+      <path d="M1200 154 L900 454 L808 362 L1096 0 H1200 Z"/>
+    </g>
+
+    <g fill="none" stroke="#F4FBF8" stroke-opacity="0.07" stroke-width="1">
+      <path d="M600 56V744"/>
+      <path d="M88 400H1112"/>
+    </g>
+
+    <g fill="none" stroke="#7CFFD2" stroke-opacity="0.18" stroke-width="1">
+      <path d="M600 92L908 400L600 708L292 400Z"/>
+      <path d="M600 132L868 400L600 668L332 400Z" stroke-opacity="0.09"/>
+    </g>
+
+    <g transform="translate(600 400)">
+      <circle r="268" fill="none" stroke="#F4FBF8" stroke-opacity="0.1" stroke-width="1"/>
+      <circle r="252" fill="none" stroke="#7CFFD2" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="2 12"/>
+      <circle r="232" fill="none" stroke="#F4FBF8" stroke-opacity="0.06" stroke-width="1"/>
+      <path d="M-268 0A268 268 0 0 1 0-268" fill="none" stroke="url(#mintLine)" stroke-width="2"/>
+      <path d="M268 0A268 268 0 0 1 0 268" fill="none" stroke="url(#mintLine)" stroke-width="2" stroke-opacity="0.7"/>
+      <path d="M0-268V-248M268 0H248M0 268V248M-268 0H-248" fill="none" stroke="#F4FBF8" stroke-opacity="0.35" stroke-width="1"/>
+
+      <path d="M0-184L159-92L159 92L0 184L-159 92L-159-92Z" fill="url(#panel)" stroke="#F4FBF8" stroke-opacity="0.48" stroke-width="1.4"/>
+      <path d="M0-184L0 0L-159-92Z" fill="#7CFFD2" fill-opacity="0.07"/>
+      <path d="M159-92L0 0L159 92Z" fill="#F4FBF8" fill-opacity="0.035"/>
+      <path d="M0 184L0 0L159 92Z" fill="#7CFFD2" fill-opacity="0.05"/>
+      <path d="M-159-92L0 0L-159 92Z" fill="#F4FBF8" fill-opacity="0.025"/>
+      <path d="M0-184L159-92M159-92L159 92M159 92L0 184M0 184L-159 92M-159 92L-159-92M-159-92L0-184" fill="none" stroke="#7CFFD2" stroke-opacity="0.18" stroke-width="1"/>
+
+      <path d="M-159-92H-232M159 92H232M0-184V-232M0 184V232" fill="none" stroke="#F4FBF8" stroke-opacity="0.24" stroke-width="1"/>
+      <g fill="#7CFFD2" fill-opacity="0.85">
+        <rect x="-234" y="-94" width="4" height="4"/>
+        <rect x="230" y="90" width="4" height="4"/>
+        <rect x="-2" y="-234" width="4" height="4"/>
+        <rect x="-2" y="230" width="4" height="4"/>
+      </g>
+
+      <path d="M0-128L128 0L0 128L-128 0Z" fill="#7CFFD2" fill-opacity="0.045" stroke="#7CFFD2" stroke-opacity="0.9" stroke-width="1.6"/>
+      <path d="M0-96L96 0L0 96L-96 0Z" fill="#050908" stroke="url(#whiteLine)" stroke-width="1.2"/>
+      <path d="M0-62L62 0L0 62L-62 0Z" fill="none" stroke="#B8FFE6" stroke-opacity="0.9" stroke-width="1.5" filter="url(#glow)"/>
+      <circle r="18" fill="#7CFFD2" filter="url(#glow)"/>
+      <circle r="7" fill="#040706"/>
+      <path d="M-14 0H14M0-14V14" stroke="#F4FBF8" stroke-opacity="0.35" stroke-width="1"/>
+    </g>
+
+    <g>
+      <path d="M96 258V542M96 258H114M96 542H114" fill="none" stroke="#F4FBF8" stroke-opacity="0.22" stroke-width="1"/>
+      <g fill="#F4FBF8">
+        <rect x="124" y="326" width="8" height="148" fill-opacity="0.16"/>
+        <rect x="164" y="356" width="8" height="118" fill-opacity="0.22"/>
+        <rect x="204" y="378" width="8" height="96" fill-opacity="0.12"/>
+      </g>
+      <g fill="#7CFFD2">
+        <rect x="144" y="290" width="8" height="184" fill-opacity="0.3"/>
+        <rect x="184" y="312" width="8" height="162" fill-opacity="0.55"/>
+        <rect x="224" y="268" width="8" height="206" fill-opacity="0.78" filter="url(#glow)"/>
+      </g>
+      <path d="M118 474H232" fill="none" stroke="#F4FBF8" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6"/>
+      <text x="96" y="578" font-family="Helvetica Neue, Arial, sans-serif" font-size="9" letter-spacing="3" fill="#F4FBF8" fill-opacity="0.5">SIGNAL_04</text>
+    </g>
+
+    <g transform="translate(982 400)">
+      <circle r="116" fill="none" stroke="#F4FBF8" stroke-opacity="0.12" stroke-width="1"/>
+      <circle r="96" fill="none" stroke="#7CFFD2" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="1 8"/>
+      <circle r="72" fill="none" stroke="#F4FBF8" stroke-opacity="0.07" stroke-width="1"/>
+      <path d="M-116 0H116M0-116V116" fill="none" stroke="#F4FBF8" stroke-opacity="0.07" stroke-width="1"/>
+      <path d="M-82-82L82 82M82-82L-82 82" fill="none" stroke="#F4FBF8" stroke-opacity="0.035" stroke-width="1"/>
+      <path d="M0-116A116 116 0 0 1 116 0" fill="none" stroke="#7CFFD2" stroke-width="2"/>
+      <rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" fill="#7CFFD2" filter="url(#glow)"/>
+      <circle cx="116" cy="0" r="3" fill="#F4FBF8" fill-opacity="0.75"/>
+      <text x="-116" y="150" font-family="Helvetica Neue, Arial, sans-serif" font-size="9" letter-spacing="3" fill="#F4FBF8" fill-opacity="0.5">PHASE_02</text>
+    </g>
+
+    <g fill="none" stroke="#F4FBF8" stroke-opacity="0.26" stroke-width="1">
+      <path d="M40 96V40H96"/>
+      <path d="M1104 40H1160V96"/>
+      <path d="M40 704V760H96"/>
+      <path d="M1104 760H1160V704"/>
+    </g>
+
+    <path d="M72 680H196" fill="none" stroke="#7CFFD2" stroke-opacity="0.85" stroke-width="2"/>
+
+    <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+      <text x="72" y="82" font-size="10" letter-spacing="4" fill="#7CFFD2" fill-opacity="0.85">AXIOM / 02</text>
+      <text x="1128" y="82" text-anchor="end" font-size="10" letter-spacing="3" fill="#F4FBF8" fill-opacity="0.45">GEOMETRIC SYSTEM</text>
+      <text x="72" y="722" font-size="38" font-weight="300" letter-spacing="12" fill="#F4FBF8" fill-opacity="0.95">AXIOM</text>
+      <text x="76" y="746" font-size="10" letter-spacing="4" fill="#7CFFD2" fill-opacity="0.7">MINT GEOMETRY STUDY — 2026</text>
+      <text x="1128" y="722" text-anchor="end" font-size="10" letter-spacing="3" fill="#F4FBF8" fill-opacity="0.4">ZERO / ONE</text>
+      <text x="1128" y="746" text-anchor="end" font-size="9" letter-spacing="2" fill="#F4FBF8" fill-opacity="0.25">X:600 Y:400 R:268</text>
+    </g>
+  </g>
+</svg>

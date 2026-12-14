@@ -1,0 +1,25 @@
+<!-- Oko versi STATIS: code gambar saja, tanpa animasi/efek. Gerakan mulut/tangan mengikuti skenario dibuat pelaksana (OpenCode) di masing-masing video: tampilkan g.bicara dan sembunyikan .senyum saat berbicara, sebaliknya saat diam. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" role="img" aria-label="Oko, kotak oranye bermata satu besar">
+<ellipse cx="200" cy="398" rx="90" ry="10" fill="#2B1A0E" opacity=".12"/>
+<!-- kaki -->
+<path d="M170 310 L165 368" stroke="#2B1A0E" stroke-width="14" stroke-linecap="round" fill="none"/>
+<ellipse cx="156" cy="374" rx="24" ry="11" fill="#2B1A0E"/>
+<path d="M230 310 L235 368" stroke="#2B1A0E" stroke-width="14" stroke-linecap="round" fill="none"/>
+<ellipse cx="244" cy="374" rx="24" ry="11" fill="#2B1A0E"/>
+<g>
+  <!-- tangan -->
+  <path d="M112 215 Q70 225 56 268" stroke="#2B1A0E" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <circle cx="54" cy="272" r="15" fill="#F58220" stroke="#2B1A0E" stroke-width="6"/>
+  <path d="M288 215 Q330 225 344 268" stroke="#2B1A0E" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <circle cx="346" cy="272" r="15" fill="#F58220" stroke="#2B1A0E" stroke-width="6"/>
+  <!-- badan -->
+  <rect x="100" y="95" width="200" height="225" rx="52" fill="#F58220" stroke="#2B1A0E" stroke-width="8"/>
+  <rect x="116" y="108" width="60" height="14" rx="7" fill="#FFB866" opacity=".8"/>
+  <!-- mata -->
+  <ellipse cx="200" cy="205" rx="66" ry="70" fill="#FFFDF8" stroke="#2B1A0E" stroke-width="7"/>
+  <g><circle cx="200" cy="210" r="32" fill="#2B1A0E"/><circle cx="192" cy="198" r="10" fill="#FFFDF8"/></g>
+  <!-- mulut: senyum tampil default; bicara disembunyikan sampai pelaksana menampilkannya saat Oko berbicara -->
+  <path class="senyum" d="M168 295 Q200 318 232 295" stroke="#2B1A0E" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <g class="bicara" display="none"><g class="mulut"><ellipse cx="200" cy="299" rx="20" ry="12" fill="#2B1A0E"/><ellipse cx="200" cy="305" rx="11" ry="5" fill="#FF6B4A"/></g></g>
+</g>
+</svg>
